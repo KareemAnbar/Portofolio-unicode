@@ -50,12 +50,12 @@ const content = {
     ],
     workLabel: '03 / عمل موثّق',
     workTitle: 'مشاريع وخبرات.',
-    workIntro: 'أفضّل الدقة على المبالغة. هذه المحطات كما وردت في سيرتي الذاتية — دون ادعاء تفاصيل غير موثّقة.',
-    project: 'عمل تطوير ويب',
-    projectTitle: 'MyHome',
-    projectDesc: 'تجربة تطوير ويب في عام 2022. اسم موثّق في مساري، والتفاصيل المنشورة هنا تبقى محدودة بما هو متاح.',
-    projectMeta: 'ويب · 2022',
-    projectCta: 'مشروع موثّق في السيرة الذاتية',
+    workIntro: 'تعرض هذه البطاقات محطات موثّقة في سيرتي الذاتية، دون إضافة تفاصيل أو نتائج مشاريع غير مذكورة.',
+    workCards: [
+      { category: 'تطوير ويب · خبرة عملية', title: 'MyHome', description: 'عمل تطوير ويب موثّق عام 2022. تفاصيل المنتج والمساهمات التقنية غير محددة في السيرة الذاتية.', meta: '2022 · تطوير ويب', mark: 'MH', status: 'موثّق في السيرة' },
+      { category: 'تعليم تقني · CODED Kuwait', title: 'AI Web Development', description: 'مساعد تدريس في مسار تطوير الويب بالذكاء الاصطناعي خلال 2026.', meta: '2026 · تعليم تقني', mark: 'AI', status: 'موثّق في السيرة' },
+      { category: 'أجهزة دقيقة · شركة نفط الكويت', title: 'الأنظمة الصناعية', description: 'مهندس أجهزة دقيقة في شركة نفط الكويت منذ 2021، مع خبرة تزيد على خمس سنوات في قطاع النفط والغاز.', meta: '2021–الآن · النفط والغاز', mark: 'KOC', status: 'خبرة مهنية' },
+    ],
     educationLabel: '04 / الأساس الأكاديمي',
     educationTitle: 'إلكترونيات، من ساوثهامبتون.',
     educationText: 'درجتان في الهندسة الإلكترونية — كلتاهما بتقدير الدرجة الأولى — من جامعة ساوثهامبتون.',
@@ -122,12 +122,12 @@ const content = {
     ],
     workLabel: '03 / DOCUMENTED WORK',
     workTitle: 'Work & experience.',
-    workIntro: 'Accuracy over embellishment. These are the documented milestones in my CV — without inventing details that aren’t there.',
-    project: 'WEB DEVELOPMENT',
-    projectTitle: 'MyHome',
-    projectDesc: 'A web development experience in 2022. A documented part of my journey; published details stay limited to what is available.',
-    projectMeta: 'WEB · 2022',
-    projectCta: 'Documented in CV',
+    workIntro: 'These cards reflect documented work from my CV; no project details or outcomes have been added beyond what is listed.',
+    workCards: [
+      { category: 'WEB DEVELOPMENT · EXPERIENCE', title: 'MyHome', description: 'A documented web-development role from 2022. Product details and technical contributions are not specified in the CV.', meta: '2022 · WEB', mark: 'MH', status: 'DOCUMENTED IN CV' },
+      { category: 'TECH EDUCATION · CODED KUWAIT', title: 'AI Web Development', description: 'Teaching Assistant for an AI Web Development track in 2026.', meta: '2026 · EDUCATION', mark: 'AI', status: 'DOCUMENTED IN CV' },
+      { category: 'INSTRUMENTATION · KUWAIT OIL COMPANY', title: 'Industrial systems', description: 'Instrumentation Engineer at Kuwait Oil Company since 2021, with 5+ years of engineering experience in the oil and gas industry.', meta: '2021–PRESENT · OIL & GAS', mark: 'KOC', status: 'PROFESSIONAL EXPERIENCE' },
+    ],
     educationLabel: '04 / ACADEMIC FOUNDATION',
     educationTitle: 'Electronics, at Southampton.',
     educationText: 'Two degrees in Electronic Engineering — both awarded first-class results — from the University of Southampton.',
@@ -218,7 +218,8 @@ function Home() {
   );
 
   return (
-    <main className={rtl ? 'arabic portfolio' : 'portfolio'} dir={rtl ? 'rtl' : 'ltr'}>
+    <div className="futuristic-theme">
+      <main className={rtl ? 'arabic portfolio' : 'portfolio'} dir={rtl ? 'rtl' : 'ltr'}>
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Kareem Anbar home">
           <span className="wordmark-symbol">K<span>.</span></span>
@@ -282,7 +283,7 @@ function Home() {
 
       <section className="experience section-pad" id="experience">
         <div className="section-rail"><span className="section-id mono">{t.experienceLabel}</span><span className="rail-line" /></div>
-        <div className="section-heading-row"><div><h2 className="section-title">{t.experienceTitle}</h2><p className="section-subtitle">{t.experienceSub}</p></div><span className="heading-aside mono">201—NOW<br />KUWAIT / UK</span></div>
+        <div className="section-heading-row"><div><h2 className="section-title">{t.experienceTitle}</h2><p className="section-subtitle">{t.experienceSub}</p></div><span className="heading-aside mono">2021—NOW<br />KUWAIT / UK</span></div>
         <div className="timeline">
           {t.experience.map((item, index) => (
             <article className="timeline-item" key={item.org}>
@@ -301,21 +302,25 @@ function Home() {
       <section className="work section-pad" id="work">
         <div className="section-rail"><span className="section-id mono">{t.workLabel}</span><span className="rail-line" /></div>
         <div className="work-intro"><h2 className="section-title">{t.workTitle}</h2><p>{t.workIntro}</p></div>
-        <article className="project-card">
-          <div className="project-visual">
-            <div className="project-grid grid-lines" />
-            <div className="project-circle circle-a" /><div className="project-circle circle-b" />
-            <div className="project-mark">M<span>H</span></div>
-            <div className="project-visual-label mono">PROJECT NOTE / 22.01</div>
-            <div className="project-visual-corner mono">MY<br />HOME</div>
-          </div>
-          <div className="project-details">
-            <div className="project-kicker mono">{t.project} <span>— {t.projectMeta}</span></div>
-            <h3>{t.projectTitle}<span>.</span></h3>
-            <p>{t.projectDesc}</p>
-            <div className="project-footer"><span><Check size={14} />{t.projectCta}</span><span className="project-number mono">01 / 01</span></div>
-          </div>
-        </article>
+        <div className="work-cards">
+          {t.workCards.map((item, index) => (
+            <article className="project-card" key={item.title}>
+              <div className="project-visual">
+                <div className="project-grid grid-lines" />
+                <div className="project-circle circle-a" /><div className="project-circle circle-b" />
+                <div className="project-mark">{item.mark}</div>
+                <div className="project-visual-label mono">{item.meta}</div>
+                <div className="project-visual-corner mono">{String(index + 1).padStart(2, '0')} / 03</div>
+              </div>
+              <div className="project-details">
+                <div className="project-kicker mono">{item.category}</div>
+                <h3>{item.title}<span>.</span></h3>
+                <p>{item.description}</p>
+                <div className="project-footer"><span><Check size={14} />{item.status}</span><span className="project-number mono">{String(index + 1).padStart(2, '0')} / 03</span></div>
+              </div>
+            </article>
+          ))}
+        </div>
         <div className="work-footnote"><span className="footnote-symbol">+</span><p>{rtl ? 'الخبرات المهنية الأخرى مفصّلة في المسار المهني أعلاه.' : 'Other professional experience is detailed in the career timeline above.'}</p></div>
       </section>
 
@@ -367,7 +372,8 @@ function Home() {
         <a className="back-top mono" href="#top">{rtl ? 'إلى الأعلى' : 'BACK TO TOP'} <ArrowUpRight size={14} /></a>
         <span className="footer-year mono">© {new Date().getFullYear()}</span>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }
 

@@ -1,0 +1,769 @@
+.futuristic-theme {
+  --future-ink: #132c3c;
+  --future-deep: #102330;
+  --future-cyan: #087f91;
+  --future-bright: #46b8c4;
+  --future-lime: #b8d78f;
+  --future-paper: #eef3f5;
+  --future-white: #f8faf9;
+  --future-line: #c8d5d9;
+  --future-muted: #607580;
+  color: var(--future-ink);
+  background: var(--future-paper);
+  font-family: 'Manrope', 'IBM Plex Sans Arabic', sans-serif;
+  overflow: clip;
+}
+
+.futuristic-theme .portfolio {
+  --ink: var(--future-ink);
+  --green: var(--future-cyan);
+  --rust: var(--future-cyan);
+  --sand: #b8dfe0;
+  --paper: #e7eff1;
+  --body: var(--future-white);
+  --muted: var(--future-muted);
+  --line: var(--future-line);
+  color: var(--future-ink);
+  background: var(--future-white);
+  font-family: 'Manrope', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.futuristic-theme .site-header {
+  height: 76px;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid rgba(19, 44, 60, .12);
+  background: rgba(248, 250, 249, .94);
+  backdrop-filter: blur(14px);
+}
+
+.futuristic-theme .wordmark-symbol {
+  border-radius: 10px;
+  border-color: rgba(8, 127, 145, .45);
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .wordmark-symbol span,
+.futuristic-theme .footer-brand span span {
+  color: var(--future-bright);
+}
+
+.futuristic-theme .wordmark-name {
+  letter-spacing: .13em;
+}
+
+.futuristic-theme .nav-links a {
+  color: #435d69;
+  transition: color .2s ease;
+}
+
+.futuristic-theme .nav-links a:hover {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .nav-links a::after {
+  height: 2px;
+  background: var(--future-bright);
+  transition: width .2s ease;
+}
+
+.futuristic-theme .language-toggle {
+  border-color: #c7d6db;
+  border-radius: 4px;
+  color: var(--future-ink);
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+
+.futuristic-theme .language-toggle:hover {
+  background: var(--future-ink);
+  border-color: var(--future-ink);
+  color: #f3f8f8;
+}
+
+.futuristic-theme .menu-toggle {
+  color: var(--future-ink);
+}
+
+.futuristic-theme .hero {
+  min-height: min(760px, calc(100svh - 76px));
+  background:
+    linear-gradient(90deg, transparent 49.95%, rgba(19, 44, 60, .045) 50%, transparent 50.05%),
+    radial-gradient(ellipse at 79% 46%, rgba(70, 184, 196, .11), transparent 34%),
+    #eaf1f3;
+  background-size: auto, auto, auto;
+}
+
+.futuristic-theme .hero::before {
+  content: 'KWT / SIGNAL SYSTEM';
+  position: absolute;
+  inset-inline-end: clamp(22px, 5vw, 80px);
+  top: 30px;
+  color: rgba(19, 44, 60, .38);
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: .14em;
+}
+
+.futuristic-theme .eyebrow {
+  color: var(--future-cyan);
+  letter-spacing: .16em;
+}
+
+.futuristic-theme .eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--future-cyan);
+  box-shadow: 0 0 0 4px rgba(8, 127, 145, .12);
+}
+
+.futuristic-theme .hero-hello {
+  color: #728590;
+}
+
+.futuristic-theme .hero-name {
+  color: var(--future-ink);
+  font-weight: 600;
+  letter-spacing: -.075em;
+}
+
+.futuristic-theme .period {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .hero-statement {
+  color: #38515d;
+  font-weight: 400;
+}
+
+.futuristic-theme .hero-statement span {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .hero-statement span::after {
+  height: 6px;
+  background: rgba(70, 184, 196, .22);
+}
+
+.futuristic-theme .hero-intro {
+  color: #506774;
+}
+
+.futuristic-theme .hero-scroll {
+  color: var(--future-ink);
+}
+
+.futuristic-theme .scroll-icon {
+  color: var(--future-cyan);
+  border-color: #9cbec4;
+  border-radius: 5px;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.futuristic-theme .hero-scroll:hover .scroll-icon {
+  transform: translateY(3px);
+  background: var(--future-cyan);
+  color: #f5fbfa;
+}
+
+.futuristic-theme .hero-art {
+  color: #50808b;
+}
+
+.futuristic-theme .hero-art::before {
+  inset: 8%;
+  background: radial-gradient(circle, rgba(70, 184, 196, .12), transparent 70%);
+}
+
+.futuristic-theme .hero-schematic circle,
+.futuristic-theme .hero-schematic path {
+  stroke: currentColor;
+}
+
+.futuristic-theme .hero-schematic path[stroke="#d96643"] {
+  stroke: var(--future-cyan);
+}
+
+.futuristic-theme .hero-schematic circle[fill="#d96643"] {
+  fill: var(--future-cyan);
+}
+
+.futuristic-theme .hero-schematic text {
+  fill: #587985;
+}
+
+.futuristic-theme .art-caption,
+.futuristic-theme .art-tag {
+  color: #597783;
+}
+
+.futuristic-theme .tag-rule {
+  background: var(--future-cyan);
+}
+
+.futuristic-theme .art-coordinate {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .hero-bottom {
+  color: #60747e;
+  border-color: rgba(19, 44, 60, .18);
+}
+
+.futuristic-theme .hero-bottom svg,
+.futuristic-theme .availability {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .availability i {
+  background: #4a9c8f;
+}
+
+.futuristic-theme .hero-bottom-dot,
+.futuristic-theme .hero-index {
+  color: #7c929b;
+}
+
+.futuristic-theme .section-pad {
+  padding-block: clamp(82px, 9vw, 124px);
+}
+
+.futuristic-theme .section-rail {
+  margin-bottom: 42px;
+}
+
+.futuristic-theme .section-id {
+  color: var(--future-cyan);
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.futuristic-theme .rail-line {
+  background: var(--future-line);
+}
+
+.futuristic-theme .about,
+.futuristic-theme .education {
+  background: #e6eef0;
+}
+
+.futuristic-theme .section-title {
+  color: var(--future-ink);
+  font-weight: 500;
+  letter-spacing: -.06em;
+}
+
+.futuristic-theme .about-copy > p,
+.futuristic-theme .education-copy > p {
+  color: #526a75;
+}
+
+.futuristic-theme .facts-strip {
+  border-color: #c1d1d5;
+}
+
+.futuristic-theme .fact {
+  border-color: #c1d1d5;
+}
+
+.futuristic-theme .fact strong {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .fact strong span {
+  color: #7da889;
+}
+
+.futuristic-theme .fact small {
+  color: #667d86;
+}
+
+.futuristic-theme .quote-band {
+  border-color: #c1d1d5;
+}
+
+.futuristic-theme .quote-mark,
+.futuristic-theme .quote-credit {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .quote-band p {
+  color: #254353;
+}
+
+.futuristic-theme .experience,
+.futuristic-theme .skills {
+  background: #f8faf9;
+}
+
+.futuristic-theme .section-subtitle {
+  color: #687e88;
+}
+
+.futuristic-theme .heading-aside {
+  color: #82949b;
+}
+
+.futuristic-theme .timeline {
+  border-color: #cbd7da;
+}
+
+.futuristic-theme .timeline-item {
+  border-color: #cbd7da;
+  transition: background-color .2s ease;
+}
+
+.futuristic-theme .timeline-item:hover {
+  padding-inline: 0;
+  background: rgba(230, 238, 240, .56);
+}
+
+.futuristic-theme .timeline-mark {
+  color: #84959b;
+}
+
+.futuristic-theme .timeline-mark i {
+  background: #b4c6cb;
+}
+
+.futuristic-theme .timeline-item:first-child .timeline-mark i {
+  background: var(--future-cyan);
+}
+
+.futuristic-theme .timeline-date,
+.futuristic-theme .skill-index,
+.futuristic-theme .degree-index {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .role-tag {
+  color: #58717b;
+  border-color: #cad7da;
+}
+
+.futuristic-theme .timeline-content h3 {
+  color: var(--future-ink);
+}
+
+.futuristic-theme .timeline-org,
+.futuristic-theme .skill-row h3 {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .timeline-content p {
+  color: #71848c;
+}
+
+.futuristic-theme .timeline-arrow {
+  color: #81969e;
+  transition: transform .2s ease, color .2s ease;
+}
+
+.futuristic-theme .timeline-item:hover .timeline-arrow {
+  color: var(--future-cyan);
+  transform: translate(3px, -3px);
+}
+
+.futuristic-theme .work {
+  background:
+    linear-gradient(rgba(110, 180, 190, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 180, 190, .045) 1px, transparent 1px),
+    var(--future-deep);
+  background-size: 42px 42px, 42px 42px, auto;
+}
+
+.futuristic-theme .work-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.futuristic-theme .work-cards .project-card {
+  display: flex;
+  min-width: 0;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.futuristic-theme .work-cards .project-visual {
+  min-height: 205px;
+}
+
+.futuristic-theme .work-cards .project-details {
+  flex: 1;
+  min-height: 275px;
+  padding: 25px;
+}
+
+.futuristic-theme .work-cards .project-kicker {
+  min-height: 2.6em;
+  line-height: 1.5;
+}
+
+.futuristic-theme .work-cards .project-details h3 {
+  margin: 15px 0 8px;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.2;
+}
+
+.futuristic-theme .work-cards .project-details > p {
+  line-height: 1.8;
+}
+
+.futuristic-theme .work-cards .project-footer {
+  align-items: flex-start;
+  font-size: 8px;
+}
+
+.futuristic-theme .work-cards .project-footer > span:first-child {
+  align-items: flex-start;
+}
+
+.futuristic-theme .work-cards .project-footer svg {
+  flex: none;
+}
+
+.futuristic-theme .work .section-id,
+.futuristic-theme .project-kicker,
+.futuristic-theme .project-footer svg,
+.futuristic-theme .footnote-symbol {
+  color: #75cbd0;
+}
+
+.futuristic-theme .work .rail-line {
+  background: rgba(222, 239, 239, .2);
+}
+
+.futuristic-theme .work .section-title {
+  color: #eaf2f1;
+}
+
+.futuristic-theme .work-intro p,
+.futuristic-theme .project-details > p,
+.futuristic-theme .work-footnote {
+  color: #b3c6c9;
+}
+
+.futuristic-theme .project-card {
+  border-color: rgba(202, 229, 230, .25);
+  background: rgba(11, 31, 41, .42);
+}
+
+.futuristic-theme .project-visual {
+  background: #dce9e9;
+  color: var(--future-ink);
+}
+
+.futuristic-theme .project-grid {
+  background-image:
+    linear-gradient(rgba(8, 127, 145, .11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 127, 145, .11) 1px, transparent 1px);
+}
+
+.futuristic-theme .project-circle {
+  border-color: rgba(8, 127, 145, .38);
+}
+
+.futuristic-theme .project-mark {
+  background: var(--future-ink);
+  color: #edf4f2;
+  box-shadow: 12px 12px 0 rgba(70, 184, 196, .52);
+}
+
+.futuristic-theme .project-mark span,
+.futuristic-theme .project-details h3 span {
+  color: #75cbd0;
+}
+
+.futuristic-theme .project-visual-label,
+.futuristic-theme .project-visual-corner {
+  color: #57737c;
+}
+
+.futuristic-theme .project-details h3 {
+  color: #f1f6f4;
+}
+
+.futuristic-theme .project-footer {
+  border-color: rgba(224, 239, 238, .2);
+  color: #e3efed;
+}
+
+.futuristic-theme .project-number {
+  color: #9fb9bd;
+}
+
+.futuristic-theme .education-copy .section-title {
+  color: var(--future-ink);
+}
+
+.futuristic-theme .uni-lockup {
+  color: #4c6973;
+  border-color: #c1d1d5;
+}
+
+.futuristic-theme .uni-seal {
+  border-color: #8faab0;
+}
+
+.futuristic-theme .uni-lockup small {
+  color: #71878f;
+}
+
+.futuristic-theme .degree-list,
+.futuristic-theme .degree {
+  border-color: #c1d1d5;
+}
+
+.futuristic-theme .degree-label {
+  color: #58818a;
+}
+
+.futuristic-theme .degree h3 {
+  color: var(--future-ink);
+}
+
+.futuristic-theme .degree p {
+  color: #71858c;
+}
+
+.futuristic-theme .degree-grade {
+  color: var(--future-cyan);
+  border-color: #a9c5ca;
+}
+
+.futuristic-theme .skills-layout > .section-title {
+  color: var(--future-ink);
+}
+
+.futuristic-theme .skills-list,
+.futuristic-theme .skill-row {
+  border-color: #cbd7da;
+}
+
+.futuristic-theme .skill-row p {
+  color: #213e4c;
+}
+
+.futuristic-theme .skill-cross {
+  color: #78969d;
+}
+
+.futuristic-theme .skills-legend {
+  color: #617a83;
+}
+
+.futuristic-theme .skills-legend svg {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .contact {
+  background: #dbe9e9;
+}
+
+.futuristic-theme .contact::after {
+  border-color: rgba(8, 127, 145, .19);
+  box-shadow: 0 0 0 35px rgba(8, 127, 145, .035), 0 0 0 75px rgba(8, 127, 145, .025);
+}
+
+.futuristic-theme .contact-copy .section-title {
+  color: var(--future-ink);
+}
+
+.futuristic-theme .contact-copy > p {
+  color: #506b75;
+}
+
+.futuristic-theme .contact-direct {
+  border-color: #b7cdd0;
+}
+
+.futuristic-theme .contact-direct a {
+  color: var(--future-ink);
+  border-color: #b7cdd0;
+}
+
+.futuristic-theme .contact-icon {
+  border-color: #a8c4c9;
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .contact-direct small {
+  color: #637c84;
+}
+
+.futuristic-theme .contact-direct a > svg {
+  color: var(--future-cyan);
+  transition: transform .2s ease;
+}
+
+.futuristic-theme .contact-direct a:hover > svg {
+  transform: translate(3px, -3px);
+}
+
+.futuristic-theme .contact-form {
+  border-color: rgba(19, 44, 60, .16);
+  background: rgba(248, 250, 249, .72);
+  border-radius: 4px;
+}
+
+.futuristic-theme .contact-form label {
+  color: #57717b;
+}
+
+.futuristic-theme .contact-form input,
+.futuristic-theme .contact-form textarea {
+  color: var(--future-ink);
+  border-color: #bdcdd1;
+  font-family: 'Manrope', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.futuristic-theme .contact-form input:focus,
+.futuristic-theme .contact-form textarea:focus {
+  border-color: var(--future-cyan);
+  box-shadow: 0 1px var(--future-cyan);
+}
+
+.futuristic-theme .contact-form input::placeholder,
+.futuristic-theme .contact-form textarea::placeholder {
+  color: #82949a;
+}
+
+.futuristic-theme .submit-button {
+  min-width: 205px;
+  border-radius: 3px;
+  background: var(--future-ink);
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.futuristic-theme .submit-button:hover {
+  background: var(--future-cyan);
+  transform: translateY(-2px);
+}
+
+.futuristic-theme .form-note {
+  color: #647b83;
+}
+
+.futuristic-theme .form-note svg {
+  color: var(--future-cyan);
+}
+
+.futuristic-theme .form-status {
+  background: rgba(8, 127, 145, .1);
+  color: #126d78;
+}
+
+.futuristic-theme .site-footer {
+  background: #0d202b;
+  color: #e6f0ef;
+}
+
+.futuristic-theme .footer-note {
+  color: #b3c7c9;
+}
+
+.futuristic-theme .back-top {
+  color: #83d0d3;
+}
+
+.futuristic-theme .footer-year {
+  color: #a3b9bd;
+}
+
+.futuristic-theme :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid #087f91;
+  outline-offset: 4px;
+}
+
+.futuristic-theme .site-footer :is(a, button):focus-visible,
+.futuristic-theme .work :is(a, button):focus-visible {
+  outline-color: #8ad4d6;
+}
+
+.futuristic-theme.arabic,
+.futuristic-theme .arabic,
+html[dir="rtl"] .futuristic-theme .portfolio {
+  font-family: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+}
+
+.futuristic-theme .arabic .hero-name {
+  letter-spacing: 0;
+}
+
+.futuristic-theme .arabic .hero-statement,
+.futuristic-theme .arabic .section-title {
+  letter-spacing: 0;
+}
+
+@media (max-width: 900px) {
+  .futuristic-theme .hero::before {
+    inset-inline-end: 7vw;
+  }
+
+  .futuristic-theme .work-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .futuristic-theme .site-header {
+    height: 68px;
+  }
+
+  .futuristic-theme .nav-links {
+    top: 67px;
+    background: rgba(248, 250, 249, .98);
+    border-color: #c8d5d9;
+    box-shadow: 0 14px 30px rgba(19, 44, 60, .1);
+  }
+
+  .futuristic-theme .nav-links a {
+    border-color: #d4dfe1;
+  }
+
+  .futuristic-theme .hero {
+    background:
+      radial-gradient(ellipse at 86% 17%, rgba(70, 184, 196, .15), transparent 30%),
+      #eaf1f3;
+  }
+
+  .futuristic-theme .hero::before {
+    top: 18px;
+    inset-inline-end: 22px;
+    font-size: 8px;
+  }
+
+  .futuristic-theme .hero-art {
+    color: #5c8992;
+  }
+
+  .futuristic-theme .timeline-item:hover {
+    background: transparent;
+  }
+
+  .futuristic-theme .contact-form {
+    padding: 20px 17px;
+  }
+
+  .futuristic-theme .work-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .futuristic-theme .work-cards .project-visual {
+    min-height: 225px;
+  }
+
+  .futuristic-theme .work-cards .project-details {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .futuristic-theme *,
+  .futuristic-theme *::before,
+  .futuristic-theme *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
