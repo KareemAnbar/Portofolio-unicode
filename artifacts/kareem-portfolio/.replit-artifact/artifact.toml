@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Kareem Anbar Portfolio"
+description = "A bilingual personal portfolio for Kareem Anbar, highlighting his full-stack development skills, engineering experience, education, selected work, and professional contact details."
+version = "1.0.0"
+id = "artifacts/kareem-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25369
+
+[services.development]
+run = "pnpm --filter @workspace/kareem-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kareem-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kareem-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25369"
+BASE_PATH = "/"
