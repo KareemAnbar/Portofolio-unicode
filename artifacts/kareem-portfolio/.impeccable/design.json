@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T15:21:44.121Z",
+  "title": "Design System: Kareem Anbar Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal-cyan": {
+        "role": "primary",
+        "displayName": "Signal Cyan",
+        "canonical": "#087F91",
+        "tonalRamp": [
+          "#06262B",
+          "#073E47",
+          "#075A65",
+          "#087F91",
+          "#1697A5",
+          "#46B8C4",
+          "#8AD4D9",
+          "#DDF2F3"
+        ]
+      },
+      "bright-cyan": {
+        "role": "secondary",
+        "displayName": "Bright Cyan",
+        "canonical": "#46B8C4",
+        "tonalRamp": [
+          "#07373D",
+          "#0B5560",
+          "#157581",
+          "#2797A4",
+          "#46B8C4",
+          "#78CDD3",
+          "#B1E2E5",
+          "#ECF8F8"
+        ]
+      },
+      "marine-ink": {
+        "role": "neutral",
+        "displayName": "Marine Ink",
+        "canonical": "#132C3C",
+        "tonalRamp": [
+          "#07141B",
+          "#0C202B",
+          "#102330",
+          "#132C3C",
+          "#2D4756",
+          "#536B78",
+          "#8195A0",
+          "#D8E0E4"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#102330",
+        "tonalRamp": [
+          "#08151B",
+          "#0B1D26",
+          "#102330",
+          "#193543",
+          "#2F4B58",
+          "#55717D",
+          "#879AA1",
+          "#DBE4E7"
+        ]
+      },
+      "sage-status": {
+        "role": "tertiary",
+        "displayName": "Sage Status",
+        "canonical": "#7DA889",
+        "tonalRamp": [
+          "#253827",
+          "#3E5B41",
+          "#5D7C60",
+          "#7DA889",
+          "#9ABB9E",
+          "#B8D3BB",
+          "#D3E3D5",
+          "#EFF6EF"
+        ]
+      },
+      "glacier-background": {
+        "role": "neutral",
+        "displayName": "Glacier Background",
+        "canonical": "#EEF3F5",
+        "tonalRamp": [
+          "#1C2A30",
+          "#34474E",
+          "#546A71",
+          "#748A91",
+          "#A4B5BA",
+          "#C4D2D5",
+          "#DEE7E9",
+          "#EEF3F5"
+        ]
+      },
+      "clean-surface": {
+        "role": "neutral",
+        "displayName": "Clean Surface",
+        "canonical": "#F8FAF9",
+        "tonalRamp": [
+          "#253035",
+          "#3F4A4E",
+          "#626B6F",
+          "#858D90",
+          "#ABB2B3",
+          "#CDD2D1",
+          "#E3E7E5",
+          "#F8FAF9"
+        ]
+      },
+      "soft-panel": {
+        "role": "neutral",
+        "displayName": "Soft Panel",
+        "canonical": "#E6EEF0",
+        "tonalRamp": [
+          "#1A2A31",
+          "#36464C",
+          "#56666B",
+          "#77868A",
+          "#9DAAAB",
+          "#BECACB",
+          "#D6E0E0",
+          "#E6EEF0"
+        ]
+      },
+      "contact-surface": {
+        "role": "neutral",
+        "displayName": "Contact Surface",
+        "canonical": "#DBE9E9",
+        "tonalRamp": [
+          "#18303A",
+          "#31515B",
+          "#54737A",
+          "#78969B",
+          "#99B3B6",
+          "#B5CBCD",
+          "#CDDCDD",
+          "#DBE9E9"
+        ]
+      },
+      "fine-border": {
+        "role": "neutral",
+        "displayName": "Fine Border",
+        "canonical": "#C8D5D9",
+        "tonalRamp": [
+          "#101B20",
+          "#27353A",
+          "#414F54",
+          "#637176",
+          "#87959A",
+          "#AAB7BB",
+          "#CDD7DA",
+          "#E7ECEE"
+        ]
+      },
+      "muted-copy": {
+        "role": "neutral",
+        "displayName": "Muted Copy",
+        "canonical": "#607580",
+        "tonalRamp": [
+          "#142127",
+          "#283B43",
+          "#435860",
+          "#607580",
+          "#7E9299",
+          "#A1B0B5",
+          "#C2CDD0",
+          "#E1E7E9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Signal Display",
+        "purpose": "Large bilingual hero name and section headlines."
+      },
+      "body": {
+        "displayName": "Clear Body",
+        "purpose": "Readable descriptions in English and Arabic."
+      },
+      "label": {
+        "displayName": "Instrument Mono",
+        "purpose": "Coordinates, dates, metadata, and section labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "signal-tile-offset",
+        "value": "12px 12px 0 rgba(70, 184, 196, .52)",
+        "purpose": "A single geometric offset behind the work-card mark."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": ".2s ease",
+        "purpose": "Subtle hover, focus, and navigation changes."
+      },
+      {
+        "name": "hero-reveal",
+        "value": ".8s cubic-bezier(.2, .75, .25, 1)",
+        "purpose": "Staggered entrance for the hero; reduce or remove when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "medium",
+        "value": "900px"
+      },
+      {
+        "name": "small",
+        "value": "680px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Email Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Prepares a validated email handoff from the contact form.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Prepare email</button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; min-width: 205px; padding: 13px 17px; border: 0; border-radius: 3px; background: #132C3C; color: #F8FAF9; font: 700 11px Manrope, sans-serif; cursor: pointer; transition: background-color .2s ease, transform .2s ease; } .ds-primary:hover { background: #087F91; transform: translateY(-2px); } .ds-primary:focus-visible { outline: 2px solid #087F91; outline-offset: 4px; }"
+    },
+    {
+      "name": "Language Toggle",
+      "kind": "button",
+      "refersTo": "language-toggle",
+      "description": "Switches between Arabic and English while retaining a compact header footprint.",
+      "html": "<button class=\"ds-language\" type=\"button\"><span aria-hidden=\"true\">文</span> English</button>",
+      "css": ".ds-language { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid #C7D6DB; border-radius: 4px; background: transparent; color: #132C3C; font: 500 11px Manrope, sans-serif; cursor: pointer; transition: color .2s ease, background-color .2s ease, border-color .2s ease; } .ds-language:hover { border-color: #132C3C; background: #132C3C; color: #F8FAF9; } .ds-language:focus-visible { outline: 2px solid #087F91; outline-offset: 4px; }"
+    },
+    {
+      "name": "Contact Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A labeled field with a quiet underline and clear cyan focus state.",
+      "html": "<label class=\"ds-field\">YOUR EMAIL<input type=\"email\" placeholder=\"you@example.com\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; color: #57717B; font: 400 9px 'DM Mono', monospace; letter-spacing: .07em; } .ds-field input { width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid #BDCDD1; border-radius: 0; background: transparent; color: #132C3C; font: 400 13px Manrope, sans-serif; letter-spacing: normal; } .ds-field input:focus-visible { border-bottom-color: #087F91; outline: 0; box-shadow: 0 1px #087F91; } .ds-field input::placeholder { color: #82949A; }"
+    },
+    {
+      "name": "Compact Navigation",
+      "kind": "nav",
+      "refersTo": "site-navigation",
+      "description": "A fine-rule header with restrained links and a translucent surface.",
+      "html": "<header class=\"ds-header\"><a href=\"#\">KAREEM ANBAR</a><nav><a href=\"#\">About</a><a href=\"#\">Experience</a><a href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; min-height: 76px; padding: 0 32px; border-bottom: 1px solid rgba(19,44,60,.12); background: rgba(248,250,249,.94); color: #132C3C; font: 700 10px 'DM Mono', monospace; letter-spacing: .13em; backdrop-filter: blur(14px); } .ds-header nav { display: flex; gap: 28px; } .ds-header a { color: inherit; text-decoration: none; transition: color .2s ease; } .ds-header a:hover { color: #087F91; } .ds-header a:focus-visible { outline: 2px solid #087F91; outline-offset: 4px; }"
+    },
+    {
+      "name": "Role Tag",
+      "kind": "chip",
+      "refersTo": "role-tag",
+      "description": "A bordered label for a documented role or category.",
+      "html": "<span class=\"ds-role\">TECH EDUCATION</span>",
+      "css": ".ds-role { display: inline-block; padding: 4px 7px; border: 1px solid #CAD7DA; border-radius: 0; color: #58717B; font: 400 9px 'DM Mono', monospace; letter-spacing: .045em; }"
+    },
+    {
+      "name": "Documented Work Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "A crisp card for confirmed work, set against the deep work section.",
+      "html": "<article class=\"ds-work-card\"><div class=\"ds-work-mark\">MH</div><div class=\"ds-work-copy\"><small>WEB DEVELOPMENT · 2022</small><h3>MyHome</h3><p>Documented work summary.</p></div></article>",
+      "css": ".ds-work-card { display: grid; grid-template-columns: 1fr; border: 1px solid rgba(202,229,230,.25); border-radius: 0; background: rgba(11,31,41,.42); color: #F8FAF9; } .ds-work-mark { display: grid; place-items: center; min-height: 150px; background: #DCE9E9; color: #132C3C; font: 600 36px Manrope, sans-serif; } .ds-work-copy { padding: 25px; } .ds-work-copy small { color: #75CBD0; font: 400 9px 'DM Mono', monospace; } .ds-work-copy h3 { margin: 16px 0 8px; font: 600 30px/1.2 Manrope, sans-serif; } .ds-work-copy p { color: #B3C6C9; font: 400 12px/1.8 Manrope, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Signal Bridge",
+    "overview": "The portfolio uses a precise, calm futurism to connect two kinds of work: industrial instrumentation and software. Engineering marks, coordinates, and fine grids suggest systems without turning the page into a technical dashboard. The visitor's attention stays on Kareem's identity, experience, and contact options.\n\nArabic and English share the same visual hierarchy. Arabic is the default, and layout direction follows the active language. The palette moves between pale glacier surfaces and deep marine panels; signal cyan provides the main point of emphasis.",
+    "keyCharacteristics": [
+      "A restrained engineering language built from lines, grids, coordinates, and circular diagrams.",
+      "Strong contrast between open light sections and one deep work surface.",
+      "Precise controls, thin borders, and minimal corner rounding.",
+      "Arabic-first content with deliberate right-to-left and left-to-right support."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Use cyan as a deliberate signal for action or system detail, not as a blanket fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Script Rule",
+        "body": "Keep Arabic display lettering free of Latin tracking values; switch typeface and direction with the language.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do use cyan to identify actions, active states, and engineering details.",
+      "Do preserve generous spacing and thin rules to separate content.",
+      "Do verify Arabic and English layouts independently, including the mobile navigation.",
+      "Do retain visible focus states and reduced-motion support."
+    ],
+    "donts": [
+      "Don't place decorative grid lines behind essential paragraph text.",
+      "Don't lower text contrast to make labels feel more atmospheric.",
+      "Don't use dense ornament where spacing and a fine divider already establish hierarchy."
+    ]
+  }
+}
