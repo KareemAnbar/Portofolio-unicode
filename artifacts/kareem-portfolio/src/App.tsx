@@ -18,7 +18,7 @@ type Language = 'ar' | 'en';
 
 const content = {
   ar: {
-    nav: ['نبذة', 'الخبرات', 'المهارات', 'التواصل'],
+    nav: ['نبذة', 'الخبرات', 'المشاريع', 'المهارات', 'التواصل'],
     eyebrow: 'مهندس · مطوّر · معلّم',
     hello: 'أهلاً، أنا',
     name: 'كريم عنبر',
@@ -43,18 +43,17 @@ const content = {
     experienceSub: 'خبرات متنوّعة في الصناعة والتطوير والتعليم.',
     experience: [
       { date: 'الحاضر', role: 'مهندس أجهزة دقيقة', org: 'شركة نفط الكويت', type: 'النفط والغاز', desc: 'عمل هندسي ضمن قطاع الطاقة في الكويت.' },
-      { date: 'الحاضر', role: 'مساعد تدريس — تطوير الويب بالذكاء الاصطناعي', org: 'CODED Kuwait', type: 'التعليم التقني', desc: 'مساندة المتعلمين في مسار تطوير الويب المدعوم بالذكاء الاصطناعي.' },
+      { date: 'الحاضر', role: 'مساعد تدريس — تطوير الويب بالذكاء الاصطناعي', org: 'CODED Kuwait', type: 'التعليم التقني', desc: 'تعليم طلاب المرحلة الثانوية والجامعية بناء مواقع ويب متكاملة باستخدام الذكاء الاصطناعي.' },
       { date: '2025', role: 'محكّم مسابقة', org: 'YPA', type: 'مجتمع التقنية', desc: 'المشاركة في تقييم مشاريع مسابقة YPA.' },
-      { date: '2022', role: 'مطوّر ويب', org: 'MyHome', type: 'تطوير الويب', desc: 'تجربة تطوير ويب ضمن مشروع MyHome.' },
+      { date: '2022', role: 'مطوّر ويب', org: 'MyHome', type: 'تطوير الويب', desc: 'المساهمة أساساً في تطوير الواجهة الأمامية للموقع واختباره.' },
       { date: '2021', role: 'تدريب تطوير البرمجيات', org: 'IBM / PIFSS', type: 'تدريب', desc: 'تدريب في تطوير البرمجيات بالتعاون بين IBM وPIFSS.' },
     ],
-    workLabel: '03 / عمل موثّق',
-    workTitle: 'مشاريع وخبرات.',
-    workIntro: 'تعرض هذه البطاقات محطات موثّقة في سيرتي الذاتية، دون إضافة تفاصيل أو نتائج مشاريع غير مذكورة.',
+    workLabel: '03 / مشاريع مختارة',
+    workTitle: 'مساهمات تطويرية.',
+    workIntro: 'مساهمتان في التطوير: واجهة موقع MyHome واختباره، وحلول مؤسسية لموظفي الميدان في شركة نفط الكويت. تظهر الخبرة التعليمية في المسار المهني.',
     workCards: [
-      { category: 'تطوير ويب · خبرة عملية', title: 'MyHome', description: 'عمل تطوير ويب موثّق عام 2022. تفاصيل المنتج والمساهمات التقنية غير محددة في السيرة الذاتية.', meta: '2022 · تطوير ويب', mark: 'MH', status: 'موثّق في السيرة' },
-      { category: 'تعليم تقني · CODED Kuwait', title: 'AI Web Development', description: 'مساعد تدريس في مسار تطوير الويب بالذكاء الاصطناعي خلال 2026.', meta: '2026 · تعليم تقني', mark: 'AI', status: 'موثّق في السيرة' },
-      { category: 'أجهزة دقيقة · شركة نفط الكويت', title: 'الأنظمة الصناعية', description: 'مهندس أجهزة دقيقة في شركة نفط الكويت منذ 2021، مع خبرة تزيد على خمس سنوات في قطاع النفط والغاز.', meta: '2021–الآن · النفط والغاز', mark: 'KOC', status: 'خبرة مهنية' },
+      { category: 'مطوّر ويب · الواجهة الأمامية والاختبار', title: 'MyHome', description: 'المساهمة أساساً في تطوير الواجهة الأمامية للموقع واختباره.', meta: '2022 · تطوير ويب', mark: 'MH', status: 'مساهمة تطويرية' },
+      { category: 'حلول مؤسسية · شركة نفط الكويت', title: 'حلول لموظفي الميدان', description: 'المساهمة في بناء حلول مؤسسية لموظفي الميدان في شركة نفط الكويت.', meta: 'شركة نفط الكويت', mark: 'KOC', status: 'مساهمة تطويرية' },
     ],
     educationLabel: '04 / الأساس الأكاديمي',
     educationTitle: 'إلكترونيات، من ساوثهامبتون.',
@@ -90,7 +89,7 @@ const content = {
     invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
   },
   en: {
-    nav: ['About', 'Experience', 'Skills', 'Contact'],
+    nav: ['About', 'Experience', 'Projects', 'Skills', 'Contact'],
     eyebrow: 'ENGINEER · DEVELOPER · EDUCATOR',
     hello: 'Hello, I’m',
     name: 'Kareem Anbar',
@@ -115,18 +114,17 @@ const content = {
     experienceSub: 'A varied path across industry, development, and education.',
     experience: [
       { date: 'PRESENT', role: 'Instrumentation Engineer', org: 'Kuwait Oil Company', type: 'OIL & GAS', desc: 'Engineering work within Kuwait’s energy sector.' },
-      { date: 'PRESENT', role: 'AI Web Development Teaching Assistant', org: 'CODED Kuwait', type: 'TECH EDUCATION', desc: 'Supporting learners in an AI-assisted web development track.' },
+      { date: 'PRESENT', role: 'AI Web Development Teaching Assistant', org: 'CODED Kuwait', type: 'TECH EDUCATION', desc: 'Taught high-school and university students to build fully functional websites using AI.' },
       { date: '2025', role: 'Competition Judge', org: 'YPA', type: 'TECH COMMUNITY', desc: 'Contributed to judging projects for the YPA competition.' },
-      { date: '2022', role: 'Web Developer', org: 'MyHome', type: 'WEB DEVELOPMENT', desc: 'A web development role within the MyHome project.' },
+      { date: '2022', role: 'Web Developer', org: 'MyHome', type: 'WEB DEVELOPMENT', desc: 'Worked mainly on the website’s front end and testing.' },
       { date: '2021', role: 'Software Development Training', org: 'IBM / PIFSS', type: 'TRAINING', desc: 'Software development training with IBM and PIFSS.' },
     ],
-    workLabel: '03 / DOCUMENTED WORK',
-    workTitle: 'Work & experience.',
-    workIntro: 'These cards reflect documented work from my CV; no project details or outcomes have been added beyond what is listed.',
+    workLabel: '03 / SELECTED WORK',
+    workTitle: 'Development contributions.',
+    workIntro: 'Two confirmed development contributions: the MyHome website front end and testing, plus corporate solutions for KOC field staff. Teaching experience is listed in the career timeline.',
     workCards: [
-      { category: 'WEB DEVELOPMENT · EXPERIENCE', title: 'MyHome', description: 'A documented web-development role from 2022. Product details and technical contributions are not specified in the CV.', meta: '2022 · WEB', mark: 'MH', status: 'DOCUMENTED IN CV' },
-      { category: 'TECH EDUCATION · CODED KUWAIT', title: 'AI Web Development', description: 'Teaching Assistant for an AI Web Development track in 2026.', meta: '2026 · EDUCATION', mark: 'AI', status: 'DOCUMENTED IN CV' },
-      { category: 'INSTRUMENTATION · KUWAIT OIL COMPANY', title: 'Industrial systems', description: 'Instrumentation Engineer at Kuwait Oil Company since 2021, with 5+ years of engineering experience in the oil and gas industry.', meta: '2021–PRESENT · OIL & GAS', mark: 'KOC', status: 'PROFESSIONAL EXPERIENCE' },
+      { category: 'WEB DEVELOPER · FRONT END & TESTING', title: 'MyHome', description: 'Contributed mainly to front-end development of the website and its testing.', meta: '2022 · WEB', mark: 'MH', status: 'DEVELOPMENT CONTRIBUTION' },
+      { category: 'CORPORATE SOLUTIONS · KOC', title: 'Field staff solutions', description: 'Contributed to building corporate solutions for field staff at Kuwait Oil Company.', meta: 'KUWAIT OIL COMPANY', mark: 'KOC', status: 'DEVELOPMENT CONTRIBUTION' },
     ],
     educationLabel: '04 / ACADEMIC FOUNDATION',
     educationTitle: 'Electronics, at Southampton.',
@@ -221,21 +219,22 @@ function Home() {
     <div className="futuristic-theme">
       <main className={rtl ? 'arabic portfolio' : 'portfolio'} dir={rtl ? 'rtl' : 'ltr'}>
       <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Kareem Anbar home">
+        <a className="wordmark" href="#top" aria-label={rtl ? 'كريم عنبر — الرئيسية' : 'Kareem Anbar home'}>
           <span className="wordmark-symbol">K<span>.</span></span>
           <span className="wordmark-name">KAREEM ANBAR<small>ENGINEERING / SOFTWARE</small></span>
         </a>
-        <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
+        <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label={rtl ? 'التنقل الرئيسي' : 'Main navigation'}>
           {sectionLink('about', t.nav[0], true)}
           {sectionLink('experience', t.nav[1], true)}
-          {sectionLink('skills', t.nav[2], true)}
-          {sectionLink('contact', t.nav[3], true)}
+          {sectionLink('work', t.nav[2], true)}
+          {sectionLink('skills', t.nav[3], true)}
+          {sectionLink('contact', t.nav[4], true)}
         </nav>
         <div className="header-actions">
           <button className="language-toggle" onClick={() => { setLanguage(rtl ? 'en' : 'ar'); setMenuOpen(false); }} aria-label={rtl ? 'Switch to English' : 'التبديل إلى العربية'}>
             <span className="language-glyph">文</span>{t.language}
           </button>
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (rtl ? 'إغلاق قائمة التنقل' : 'Close navigation') : (rtl ? 'فتح قائمة التنقل' : 'Open navigation')} aria-expanded={menuOpen}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -310,13 +309,13 @@ function Home() {
                 <div className="project-circle circle-a" /><div className="project-circle circle-b" />
                 <div className="project-mark">{item.mark}</div>
                 <div className="project-visual-label mono">{item.meta}</div>
-                <div className="project-visual-corner mono">{String(index + 1).padStart(2, '0')} / 03</div>
+                <div className="project-visual-corner mono" dir="ltr">{String(index + 1).padStart(2, '0')} / {String(t.workCards.length).padStart(2, '0')}</div>
               </div>
               <div className="project-details">
                 <div className="project-kicker mono">{item.category}</div>
                 <h3>{item.title}<span>.</span></h3>
                 <p>{item.description}</p>
-                <div className="project-footer"><span><Check size={14} />{item.status}</span><span className="project-number mono">{String(index + 1).padStart(2, '0')} / 03</span></div>
+                <div className="project-footer"><span><Check size={14} />{item.status}</span><span className="project-number mono" dir="ltr">{String(index + 1).padStart(2, '0')} / {String(t.workCards.length).padStart(2, '0')}</span></div>
               </div>
             </article>
           ))}

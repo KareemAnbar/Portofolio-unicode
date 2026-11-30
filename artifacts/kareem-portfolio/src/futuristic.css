@@ -372,7 +372,7 @@
 
 .futuristic-theme .work-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -395,6 +395,7 @@
 
 .futuristic-theme .work-cards .project-kicker {
   min-height: 2.6em;
+  font-size: 10px;
   line-height: 1.5;
 }
 
@@ -405,12 +406,13 @@
 }
 
 .futuristic-theme .work-cards .project-details > p {
+  font-size: 13px;
   line-height: 1.8;
 }
 
 .futuristic-theme .work-cards .project-footer {
   align-items: flex-start;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .futuristic-theme .work-cards .project-footer > span:first-child {
@@ -440,6 +442,10 @@
 .futuristic-theme .project-details > p,
 .futuristic-theme .work-footnote {
   color: #b3c6c9;
+}
+
+.futuristic-theme .work-intro p {
+  font-size: 13px;
 }
 
 .futuristic-theme .project-card {
