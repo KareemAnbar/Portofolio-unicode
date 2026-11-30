@@ -1,10 +1,10 @@
-import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { ArrowDown, ArrowUpRight, AtSign, Check, Cpu, Mail, MapPin, Menu, Phone, Send, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, AtSign, Mail, MapPin, Menu, Phone, Send, X } from 'lucide-react';
 import {
   Route,
   Switch,
@@ -18,8 +18,7 @@ type Language = 'ar' | 'en';
 
 const content = {
   ar: {
-    nav: ['نبذة', 'الخبرات', 'المشاريع', 'المهارات', 'التواصل'],
-    eyebrow: 'مهندس · مطوّر · معلّم',
+    nav: ['نبذة', 'الخبرات', 'المشاريع', 'التعليم', 'المهارات', 'التواصل'],
     hello: 'أهلاً، أنا',
     name: 'كريم عنبر',
     statement: 'أبني جسوراً بين',
@@ -28,40 +27,26 @@ const content = {
     intro: 'مهندس أجهزة دقيقة في شركة نفط الكويت، ومساعد تدريس لتطوير الويب بالذكاء الاصطناعي في CODED. أتنقّل بين موثوقية الأنظمة الصناعية وفضول بناء المنتجات الرقمية.',
     location: 'الكويت',
     scroll: 'اكتشف حكايتي',
-    currently: 'حالياً',
-    roleOil: 'مهندس أجهزة دقيقة',
-    roleCode: 'مساعد تدريس · CODED',
-    aboutLabel: '01 / المنظور',
     aboutTitle: 'عقلية مهندس.\\nفضول مطوّر.',
     aboutText: 'بدأت رحلتي من الإلكترونيات، حيث الدقة والاعتمادية ليستا خياراً. واليوم أطبّق هذا المنظور على البرمجيات أيضاً — من الأنظمة الميدانية إلى الواجهات التي يتفاعل معها الناس.',
     aboutText2: 'أعمل عند تقاطع الطاقة والتقنية والتعليم. هذا المزيج يمنحني طريقة مختلفة لرؤية التحديات: أفهم ما وراء الإشارة، وأهتم بالتجربة التي تصل إلى المستخدم.',
-    stat1: 'سنوات في النفط والغاز',
-    stat2: 'ماجستير وبكالوريوس',
-    stat3: 'الجامعة',
-    experienceLabel: '02 / المسار المهني',
     experienceTitle: 'أدوار، لا عناوين.',
-    experienceSub: 'خبرات متنوّعة في الصناعة والتطوير والتعليم.',
     experience: [
-      { date: 'الحاضر', role: 'مهندس أجهزة دقيقة', org: 'شركة نفط الكويت', type: 'النفط والغاز', desc: 'عمل هندسي ضمن قطاع الطاقة في الكويت.' },
-      { date: 'الحاضر', role: 'مساعد تدريس — تطوير الويب بالذكاء الاصطناعي', org: 'CODED Kuwait', type: 'التعليم التقني', desc: 'تعليم طلاب المرحلة الثانوية والجامعية بناء مواقع ويب متكاملة باستخدام الذكاء الاصطناعي.' },
-      { date: '2025', role: 'محكّم مسابقة', org: 'YPA', type: 'مجتمع التقنية', desc: 'المشاركة في تقييم مشاريع مسابقة YPA.' },
-      { date: '2022', role: 'مطوّر ويب', org: 'MyHome', type: 'تطوير الويب', desc: 'المساهمة أساساً في تطوير الواجهة الأمامية للموقع واختباره.' },
-      { date: '2021', role: 'تدريب تطوير البرمجيات', org: 'IBM / PIFSS', type: 'تدريب', desc: 'تدريب في تطوير البرمجيات بالتعاون بين IBM وPIFSS.' },
+      { date: 'الحاضر', role: 'مهندس أجهزة دقيقة', org: 'شركة نفط الكويت', desc: 'عمل هندسي ضمن قطاع الطاقة في الكويت.' },
+      { date: 'الحاضر', role: 'مساعد تدريس — تطوير الويب بالذكاء الاصطناعي', org: 'CODED Kuwait', desc: 'تعليم طلاب المرحلة الثانوية والجامعية بناء مواقع ويب متكاملة باستخدام الذكاء الاصطناعي.' },
+      { date: '2025', role: 'محكّم مسابقة', org: 'YPA', desc: 'المشاركة في تقييم مشاريع مسابقة YPA.' },
+      { date: '2022', role: 'مطوّر ويب', org: 'MyHome', desc: 'المساهمة أساساً في تطوير الواجهة الأمامية للموقع واختباره.' },
+      { date: '2021', role: 'تدريب تطوير البرمجيات', org: 'IBM / PIFSS', desc: 'تدريب في تطوير البرمجيات بالتعاون بين IBM وPIFSS.' },
     ],
-    workLabel: '03 / مشاريع مختارة',
     workTitle: 'مساهمات تطويرية.',
-    workIntro: 'مساهمتان في التطوير: واجهة موقع MyHome واختباره، وحلول مؤسسية لموظفي الميدان في شركة نفط الكويت. تظهر الخبرة التعليمية في المسار المهني.',
     workCards: [
-      { category: 'مطوّر ويب · الواجهة الأمامية والاختبار', title: 'MyHome', description: 'المساهمة أساساً في تطوير الواجهة الأمامية للموقع واختباره.', meta: '2022 · تطوير ويب', mark: 'MH', status: 'مساهمة تطويرية' },
-      { category: 'حلول مؤسسية · شركة نفط الكويت', title: 'حلول لموظفي الميدان', description: 'المساهمة في بناء حلول مؤسسية لموظفي الميدان في شركة نفط الكويت.', meta: 'شركة نفط الكويت', mark: 'KOC', status: 'مساهمة تطويرية' },
+      { category: 'مطوّر ويب · 2022', title: 'MyHome', description: 'المساهمة أساساً في تطوير الواجهة الأمامية للموقع واختباره.' },
+      { category: 'شركة نفط الكويت', title: 'حلول لموظفي الميدان', description: 'المساهمة في بناء حلول مؤسسية لموظفي الميدان في شركة نفط الكويت.' },
     ],
-    educationLabel: '04 / الأساس الأكاديمي',
     educationTitle: 'إلكترونيات، من ساوثهامبتون.',
-    educationText: 'درجتان في الهندسة الإلكترونية — كلتاهما بتقدير الدرجة الأولى — من جامعة ساوثهامبتون.',
+    educationText: 'كلتا الدرجتين بتقدير الدرجة الأولى.',
     masters: 'ماجستير في الهندسة الإلكترونية',
     bachelors: 'بكالوريوس في الهندسة الإلكترونية',
-    first: 'الدرجة الأولى',
-    skillsLabel: '05 / صندوق الأدوات',
     skillsTitle: 'متعدّد الأدوات.\\nمترابط التفكير.',
     skillGroups: [
       { title: 'الويب والتطبيقات', items: 'React · React Native · Angular · Node.js' },
@@ -69,7 +54,6 @@ const content = {
       { title: 'الهندسة والنمذجة', items: 'PowerApps · AutoDesk Fusion' },
       { title: 'الإلكترونيات العملية', items: 'Arduino · تصميم لوحات PCB' },
     ],
-    contactLabel: '06 / لنتحدث',
     contactTitle: 'ما الفكرة التي\\nتعمل عليها؟',
     contactText: 'يسعدني التواصل حول الهندسة، تطوير الويب، التعليم التقني، أو فرص التعاون.',
     nameLabel: 'اسمك',
@@ -89,8 +73,7 @@ const content = {
     invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
   },
   en: {
-    nav: ['About', 'Experience', 'Projects', 'Skills', 'Contact'],
-    eyebrow: 'ENGINEER · DEVELOPER · EDUCATOR',
+    nav: ['About', 'Experience', 'Projects', 'Education', 'Skills', 'Contact'],
     hello: 'Hello, I’m',
     name: 'Kareem Anbar',
     statement: 'Building bridges between',
@@ -99,40 +82,26 @@ const content = {
     intro: 'Instrumentation Engineer at Kuwait Oil Company, and AI Web Development Teaching Assistant at CODED Kuwait. I move between the reliability of industrial systems and the curiosity of building digital products.',
     location: 'Kuwait',
     scroll: 'Explore my story',
-    currently: 'CURRENTLY',
-    roleOil: 'Instrumentation Engineer',
-    roleCode: 'Teaching Assistant · CODED',
-    aboutLabel: '01 / PERSPECTIVE',
     aboutTitle: 'An engineer’s mind.\\nA developer’s curiosity.',
     aboutText: 'My path began in electronics, where precision and reliability are non-negotiable. I bring that perspective to software too — from field systems to the interfaces people use.',
     aboutText2: 'I work at the intersection of energy, technology, and education. It gives me a different way to approach challenges: understanding what sits behind the signal, while caring about the experience at the other end.',
-    stat1: 'years in oil & gas',
-    stat2: 'MSc & BEng',
-    stat3: 'university',
-    experienceLabel: '02 / CAREER',
     experienceTitle: 'Roles, not headlines.',
-    experienceSub: 'A varied path across industry, development, and education.',
     experience: [
-      { date: 'PRESENT', role: 'Instrumentation Engineer', org: 'Kuwait Oil Company', type: 'OIL & GAS', desc: 'Engineering work within Kuwait’s energy sector.' },
-      { date: 'PRESENT', role: 'AI Web Development Teaching Assistant', org: 'CODED Kuwait', type: 'TECH EDUCATION', desc: 'Taught high-school and university students to build fully functional websites using AI.' },
-      { date: '2025', role: 'Competition Judge', org: 'YPA', type: 'TECH COMMUNITY', desc: 'Contributed to judging projects for the YPA competition.' },
-      { date: '2022', role: 'Web Developer', org: 'MyHome', type: 'WEB DEVELOPMENT', desc: 'Worked mainly on the website’s front end and testing.' },
-      { date: '2021', role: 'Software Development Training', org: 'IBM / PIFSS', type: 'TRAINING', desc: 'Software development training with IBM and PIFSS.' },
+      { date: 'PRESENT', role: 'Instrumentation Engineer', org: 'Kuwait Oil Company', desc: 'Engineering work within Kuwait’s energy sector.' },
+      { date: 'PRESENT', role: 'AI Web Development Teaching Assistant', org: 'CODED Kuwait', desc: 'Taught high-school and university students to build fully functional websites using AI.' },
+      { date: '2025', role: 'Competition Judge', org: 'YPA', desc: 'Contributed to judging projects for the YPA competition.' },
+      { date: '2022', role: 'Web Developer', org: 'MyHome', desc: 'Worked mainly on the website’s front end and testing.' },
+      { date: '2021', role: 'Software Development Training', org: 'IBM / PIFSS', desc: 'Software development training with IBM and PIFSS.' },
     ],
-    workLabel: '03 / SELECTED WORK',
     workTitle: 'Development contributions.',
-    workIntro: 'Two confirmed development contributions: the MyHome website front end and testing, plus corporate solutions for KOC field staff. Teaching experience is listed in the career timeline.',
     workCards: [
-      { category: 'WEB DEVELOPER · FRONT END & TESTING', title: 'MyHome', description: 'Contributed mainly to front-end development of the website and its testing.', meta: '2022 · WEB', mark: 'MH', status: 'DEVELOPMENT CONTRIBUTION' },
-      { category: 'CORPORATE SOLUTIONS · KOC', title: 'Field staff solutions', description: 'Contributed to building corporate solutions for field staff at Kuwait Oil Company.', meta: 'KUWAIT OIL COMPANY', mark: 'KOC', status: 'DEVELOPMENT CONTRIBUTION' },
+      { category: 'WEB DEVELOPER · 2022', title: 'MyHome', description: 'Contributed mainly to front-end development of the website and its testing.' },
+      { category: 'KUWAIT OIL COMPANY', title: 'Field staff solutions', description: 'Contributed to building corporate solutions for field staff at Kuwait Oil Company.' },
     ],
-    educationLabel: '04 / ACADEMIC FOUNDATION',
     educationTitle: 'Electronics, at Southampton.',
-    educationText: 'Two degrees in Electronic Engineering — both awarded first-class results — from the University of Southampton.',
+    educationText: 'Both degrees awarded first-class results.',
     masters: 'MSc Electronic Engineering',
     bachelors: 'BEng Electronic Engineering',
-    first: 'FIRST CLASS',
-    skillsLabel: '05 / TOOLKIT',
     skillsTitle: 'Many tools.\\nConnected thinking.',
     skillGroups: [
       { title: 'WEB & APPLICATIONS', items: 'React · React Native · Angular · Node.js' },
@@ -140,7 +109,6 @@ const content = {
       { title: 'ENGINEERING & MODELLING', items: 'PowerApps · AutoDesk Fusion' },
       { title: 'HANDS-ON ELECTRONICS', items: 'Arduino · PCB design' },
     ],
-    contactLabel: '06 / SAY HELLO',
     contactTitle: 'What are you\\nworking on?',
     contactText: 'I’m glad to connect about engineering, web development, technical education, or opportunities to collaborate.',
     nameLabel: 'YOUR NAME',
@@ -163,10 +131,8 @@ const content = {
 
 function SignalMark() {
   return <svg viewBox="0 0 500 500" aria-hidden="true" className="hero-schematic">
-    <circle cx="250" cy="250" r="190" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
     <circle cx="250" cy="250" r="145" fill="none" stroke="currentColor" strokeWidth="1" />
-    <circle cx="250" cy="250" r="100" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="1 6" />
-    <path d="M250 38v424M38 250h424M100 100l300 300M400 100L100 400" stroke="currentColor" strokeWidth="1" opacity=".35" />
+    <path d="M250 70v360M70 250h360" stroke="currentColor" strokeWidth="1" opacity=".35" />
     <path d="M250 250 363 137M250 250l-22-143M250 250l117 65" stroke="#d96643" strokeWidth="2" />
     <circle cx="250" cy="250" r="9" fill="#d96643" />
     <circle cx="363" cy="137" r="4" fill="#d96643" />
@@ -182,6 +148,7 @@ function Home() {
   const [language, setLanguage] = useState<Language>('ar');
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState('');
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const t = content[language];
   const rtl = language === 'ar';
 
@@ -190,6 +157,18 @@ function Home() {
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
     document.body.classList.toggle('arabic', rtl);
   }, [language, rtl]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   const handleContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -221,20 +200,21 @@ function Home() {
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label={rtl ? 'كريم عنبر — الرئيسية' : 'Kareem Anbar home'}>
           <span className="wordmark-symbol">K<span>.</span></span>
-          <span className="wordmark-name">KAREEM ANBAR<small>ENGINEERING / SOFTWARE</small></span>
+          <span className="wordmark-name">KAREEM ANBAR</span>
         </a>
-        <nav className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label={rtl ? 'التنقل الرئيسي' : 'Main navigation'}>
+        <nav id="primary-navigation" className={`nav-links ${menuOpen ? 'is-open' : ''}`} aria-label={rtl ? 'التنقل الرئيسي' : 'Main navigation'}>
           {sectionLink('about', t.nav[0], true)}
           {sectionLink('experience', t.nav[1], true)}
           {sectionLink('work', t.nav[2], true)}
-          {sectionLink('skills', t.nav[3], true)}
-          {sectionLink('contact', t.nav[4], true)}
+          {sectionLink('education', t.nav[3], true)}
+          {sectionLink('skills', t.nav[4], true)}
+          {sectionLink('contact', t.nav[5], true)}
         </nav>
         <div className="header-actions">
           <button className="language-toggle" onClick={() => { setLanguage(rtl ? 'en' : 'ar'); setMenuOpen(false); }} aria-label={rtl ? 'Switch to English' : 'التبديل إلى العربية'}>
             <span className="language-glyph">文</span>{t.language}
           </button>
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (rtl ? 'إغلاق قائمة التنقل' : 'Close navigation') : (rtl ? 'فتح قائمة التنقل' : 'Open navigation')} aria-expanded={menuOpen}>
+          <button ref={menuButtonRef} className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? (rtl ? 'إغلاق قائمة التنقل' : 'Close navigation') : (rtl ? 'فتح قائمة التنقل' : 'Open navigation')} aria-controls="primary-navigation" aria-expanded={menuOpen}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -242,111 +222,79 @@ function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <div className="eyebrow reveal"><span className="eyebrow-dot" />{t.eyebrow}</div>
-          <p className="hero-hello reveal reveal-delay-1">{t.hello}</p>
+          <p className="hero-hello reveal">{t.hello}</p>
           <h1 className="hero-name reveal reveal-delay-1">{t.name}<span className="period">.</span></h1>
           <div className="hero-statement reveal reveal-delay-2">{t.statement}<br /><span>{t.line1}</span> {t.line2}</div>
           <p className="hero-intro reveal reveal-delay-3">{t.intro}</p>
-          <a className="hero-scroll reveal reveal-delay-3" href="#about"><span className="scroll-icon"><ArrowDown size={16} /></span>{t.scroll}</a>
+          <div className="hero-actions reveal reveal-delay-3">
+            <a className="hero-scroll" href="#about"><span className="scroll-icon"><ArrowDown size={16} /></span>{t.scroll}</a>
+            <span className="hero-location"><MapPin size={15} aria-hidden="true" />{t.location}</span>
+          </div>
         </div>
-        <div className="hero-art" aria-label={rtl ? 'رسم تخطيطي هندسي للكويت' : 'Geometric signal map of Kuwait'}>
-          <div className="art-caption mono">FIELD NOTE&nbsp; 001<br />29°22′ N / 47°59′ E</div>
+        <div className="hero-art" aria-hidden="true">
           <SignalMark />
-          <div className="art-tag"><span className="tag-rule" />SIGNAL / SYSTEM / HUMAN</div>
-          <div className="art-coordinate mono">KWT—01</div>
         </div>
-        <div className="hero-bottom">
-          <span><MapPin size={14} />{t.location}</span>
-          <span className="availability"><i />{t.currently}</span>
-          <span>{t.roleOil}</span>
-          <span className="hero-bottom-dot">/</span>
-          <span>{t.roleCode}</span>
-        </div>
-        <div className="hero-index mono">01—06</div>
       </section>
 
       <section className="about section-pad" id="about">
-        <div className="section-rail"><span className="section-id mono">{t.aboutLabel}</span><span className="rail-line" /></div>
         <div className="about-grid">
           <h2 className="section-title">{t.aboutTitle.split('\\n').map((line, i) => <span key={line}>{line}{i === 0 && <br />}</span>)}</h2>
-          <div className="about-copy"><p>{t.aboutText}</p><p>{t.aboutText2}</p>
-            <div className="facts-strip">
-              <div className="fact"><strong>5<span>+</span></strong><small>{t.stat1}</small></div>
-              <div className="fact"><strong>2</strong><small>{t.stat2}</small></div>
-              <div className="fact"><strong className="fact-word">UoS</strong><small>{t.stat3}</small></div>
-            </div>
+          <div className="about-copy">
+            <p>{t.aboutText}</p>
+            <p>{t.aboutText2}</p>
           </div>
         </div>
-        <div className="quote-band"><span className="quote-mark">“</span><p>{rtl ? 'الإشارة لا تخبرك بكل شيء. لكن فهم النظام يغيّر طريقة الاستماع.' : 'A signal never tells the whole story. Understanding the system changes how you listen.'}</p><span className="quote-credit mono">FIELD NOTES / K.A.</span></div>
       </section>
 
       <section className="experience section-pad" id="experience">
-        <div className="section-rail"><span className="section-id mono">{t.experienceLabel}</span><span className="rail-line" /></div>
-        <div className="section-heading-row"><div><h2 className="section-title">{t.experienceTitle}</h2><p className="section-subtitle">{t.experienceSub}</p></div><span className="heading-aside mono">2021—NOW<br />KUWAIT / UK</span></div>
+        <div className="section-heading-row"><h2 className="section-title">{t.experienceTitle}</h2></div>
         <div className="timeline">
-          {t.experience.map((item, index) => (
+          {t.experience.map((item) => (
             <article className="timeline-item" key={item.org}>
-              <div className="timeline-mark"><span>{String(index + 1).padStart(2, '0')}</span><i /></div>
               <div className="timeline-date mono">{item.date}</div>
               <div className="timeline-content">
-                <div className="timeline-meta"><span className="role-tag">{item.type}</span></div>
                 <h3>{item.role}</h3><div className="timeline-org">{item.org}</div><p>{item.desc}</p>
               </div>
-              <ArrowUpRight className="timeline-arrow" size={18} aria-hidden="true" />
             </article>
           ))}
         </div>
       </section>
 
       <section className="work section-pad" id="work">
-        <div className="section-rail"><span className="section-id mono">{t.workLabel}</span><span className="rail-line" /></div>
-        <div className="work-intro"><h2 className="section-title">{t.workTitle}</h2><p>{t.workIntro}</p></div>
-        <div className="work-cards">
-          {t.workCards.map((item, index) => (
-            <article className="project-card" key={item.title}>
-              <div className="project-visual">
-                <div className="project-grid grid-lines" />
-                <div className="project-circle circle-a" /><div className="project-circle circle-b" />
-                <div className="project-mark">{item.mark}</div>
-                <div className="project-visual-label mono">{item.meta}</div>
-                <div className="project-visual-corner mono" dir="ltr">{String(index + 1).padStart(2, '0')} / {String(t.workCards.length).padStart(2, '0')}</div>
-              </div>
-              <div className="project-details">
-                <div className="project-kicker mono">{item.category}</div>
-                <h3>{item.title}<span>.</span></h3>
+        <h2 className="section-title">{t.workTitle}</h2>
+        <div className="work-list">
+          {t.workCards.map((item) => (
+            <article className="work-item" key={item.title}>
+              <p className="work-category">{item.category}</p>
+              <div>
+                <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <div className="project-footer"><span><Check size={14} />{item.status}</span><span className="project-number mono" dir="ltr">{String(index + 1).padStart(2, '0')} / {String(t.workCards.length).padStart(2, '0')}</span></div>
               </div>
             </article>
           ))}
         </div>
-        <div className="work-footnote"><span className="footnote-symbol">+</span><p>{rtl ? 'الخبرات المهنية الأخرى مفصّلة في المسار المهني أعلاه.' : 'Other professional experience is detailed in the career timeline above.'}</p></div>
       </section>
 
       <section className="education section-pad" id="education">
-        <div className="section-rail"><span className="section-id mono">{t.educationLabel}</span><span className="rail-line" /></div>
         <div className="education-layout">
-          <div className="education-copy"><h2 className="section-title">{t.educationTitle}</h2><p>{t.educationText}</p><div className="uni-lockup"><span className="uni-seal">S</span><span>UNIVERSITY OF<br />SOUTHAMPTON</span><small>UNITED KINGDOM</small></div></div>
+          <div className="education-copy"><h2 className="section-title">{t.educationTitle}</h2><p>{t.educationText}</p></div>
           <div className="degree-list">
-            <article className="degree"><span className="degree-index mono">01</span><div><span className="degree-label mono">MSc</span><h3>{t.masters}</h3><p>University of Southampton</p></div><span className="degree-grade">{t.first}</span></article>
-            <article className="degree"><span className="degree-index mono">02</span><div><span className="degree-label mono">BEng</span><h3>{t.bachelors}</h3><p>University of Southampton</p></div><span className="degree-grade">{t.first}</span></article>
+            <article className="degree"><h3>{t.masters}</h3><p>University of Southampton</p></article>
+            <article className="degree"><h3>{t.bachelors}</h3><p>University of Southampton</p></article>
           </div>
         </div>
       </section>
 
       <section className="skills section-pad" id="skills">
-        <div className="section-rail"><span className="section-id mono">{t.skillsLabel}</span><span className="rail-line" /></div>
         <div className="skills-layout">
           <h2 className="section-title">{t.skillsTitle.split('\\n').map((line, i) => <span key={line}>{line}{i === 0 && <br />}</span>)}</h2>
           <div className="skills-list">
-            {t.skillGroups.map((group, index) => <div className="skill-row" key={group.title}><span className="skill-index mono">0{index + 1}</span><div><h3>{group.title}</h3><p>{group.items}</p></div><span className="skill-cross">+</span></div>)}
+            {t.skillGroups.map((group) => <div className="skill-row" key={group.title}><h3>{group.title}</h3><p>{group.items}</p></div>)}
           </div>
         </div>
-        <div className="skills-legend mono"><Cpu size={15} />HARDWARE / SOFTWARE / PEOPLE</div>
       </section>
 
       <section className="contact section-pad" id="contact">
-        <div className="section-rail"><span className="section-id mono">{t.contactLabel}</span><span className="rail-line" /></div>
         <div className="contact-layout">
           <div className="contact-copy"><h2 className="section-title">{t.contactTitle.split('\\n').map((line, i) => <span key={line}>{line}{i === 0 && <br />}</span>)}</h2><p>{t.contactText}</p>
             <div className="contact-direct">
@@ -366,7 +314,6 @@ function Home() {
       </section>
 
       <footer className="site-footer">
-        <a className="footer-brand" href="#top"><span>K<span>.</span></span><small>KAREEM ANBAR</small></a>
         <span className="footer-note">{t.footer}</span>
         <a className="back-top mono" href="#top">{rtl ? 'إلى الأعلى' : 'BACK TO TOP'} <ArrowUpRight size={14} /></a>
         <span className="footer-year mono">© {new Date().getFullYear()}</span>

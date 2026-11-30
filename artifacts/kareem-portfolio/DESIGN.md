@@ -2,41 +2,69 @@
 name: Kareem Anbar Portfolio
 description: A bilingual portfolio connecting industrial systems and software.
 colors:
-  signal-cyan: "#087F91"
-  bright-cyan: "#46B8C4"
+  signal-cyan: "#087C8D"
+  deep-teal: "#075A65"
+  bright-cyan: "#8AD4D9"
   marine-ink: "#132C3C"
   night-ink: "#102330"
-  sage-status: "#7DA889"
-  glacier-background: "#EEF3F5"
+  glacier-background: "#E5F0F2"
   clean-surface: "#F8FAF9"
-  soft-panel: "#E6EEF0"
-  contact-surface: "#DBE9E9"
-  fine-border: "#C8D5D9"
-  muted-copy: "#607580"
+  soft-panel: "#EDF4F1"
+  soft-surface: "#F1F6F3"
+  contact-surface: "#DBECE6"
+  fine-border: "#C4D5D8"
+  muted-copy: "#3E5967"
+  work-copy: "#D0DEDF"
+  control-line: "#6A858B"
 typography:
   display:
     fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
-    fontSize: "clamp(52px, 7.2vw, 104px)"
+    fontSize: "clamp(52px, 7vw, 96px)"
     fontWeight: 600
-    lineHeight: 0.98
-    letterSpacing: "-0.075em"
+    lineHeight: 1
+    letterSpacing: "-0.035em"
   headline:
     fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
-    fontSize: "clamp(38px, 5vw, 68px)"
-    fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: "-0.06em"
+    fontSize: "clamp(36px, 4.8vw, 62px)"
+    fontWeight: 600
+    lineHeight: 1.12
+    letterSpacing: "-0.03em"
   body:
+    fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.75
+  small:
     fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.9
+    lineHeight: 1.5
+  greeting:
+    fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.5
+  title:
+    fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: 1.4
+  lead:
+    fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
+    fontSize: "clamp(24px, 2.5vw, 32px)"
+    fontWeight: 500
+    lineHeight: 1.3
+  work-title:
+    fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
+    fontSize: "clamp(24px, 3vw, 32px)"
+    fontWeight: 600
+    lineHeight: 1.3
   label:
     fontFamily: "DM Mono, monospace"
-    fontSize: "9px"
+    fontSize: "12px"
     fontWeight: 400
-    lineHeight: 1.7
-    letterSpacing: "0.14em"
+    lineHeight: 1.5
+    letterSpacing: "0.04em"
 rounded:
   sm: "3px"
   md: "5px"
@@ -67,21 +95,11 @@ components:
     textColor: "{colors.marine-ink}"
     rounded: "0px"
     padding: "0 32px"
-  role-tag:
-    backgroundColor: "transparent"
-    textColor: "{colors.muted-copy}"
-    rounded: "0px"
-    padding: "4px 7px"
   input:
     backgroundColor: "transparent"
     textColor: "{colors.marine-ink}"
     rounded: "0px"
     padding: "10px 0"
-  project-card:
-    backgroundColor: "{colors.night-ink}"
-    textColor: "{colors.clean-surface}"
-    rounded: "0px"
-    padding: "25px"
 ---
 
 # Design System: Kareem Anbar Portfolio
@@ -90,12 +108,12 @@ components:
 
 **Creative North Star: "Signal Bridge"**
 
-The portfolio uses a precise, calm futurism to connect two kinds of work: industrial instrumentation and software. Engineering marks, coordinates, and fine grids suggest systems without turning the page into a technical dashboard. The visitor's attention stays on Kareem's identity, experience, and contact options.
+The portfolio uses a precise, calm futurism to connect two kinds of work: industrial instrumentation and software. Coordinates and a geometric signal diagram suggest systems without turning the page into a technical dashboard. The visitor's attention stays on Kareem's identity, experience, and contact options.
 
 Arabic and English share the same visual hierarchy. Arabic is the default, and layout direction follows the active language. The palette moves between pale glacier surfaces and deep marine panels; signal cyan provides the main point of emphasis.
 
 **Key Characteristics:**
-- A restrained engineering language built from lines, grids, coordinates, and circular diagrams.
+- A restrained engineering language built from lines, coordinates, and a circular diagram.
 - Strong contrast between open light sections and one deep work surface.
 - Precise controls, thin borders, and minimal corner rounding.
 - Arabic-first content with deliberate right-to-left and left-to-right support.
@@ -105,22 +123,23 @@ Arabic and English share the same visual hierarchy. Arabic is the default, and l
 The palette pairs cool, low-chroma surfaces with marine ink and a focused cyan signal.
 
 ### Primary
-- **Signal Cyan** (`signal-cyan`): Marks active navigation, important actions, status, focus, and engineering details.
+- **Signal Cyan** (`signal-cyan`): Marks active navigation, focus, and engineering details.
 
 ### Secondary
-- **Bright Cyan** (`bright-cyan`): A lighter trace for illustration accents and small decorative emphasis.
-
-### Tertiary
-- **Sage Status** (`sage-status`): A restrained supporting color for the small oil-and-gas experience statistic; it does not compete with cyan.
+- **Deep Teal** (`deep-teal`): The branded action color for primary controls and key labels.
+- **Bright Cyan** (`bright-cyan`): A readable trace for details on the deep work surface and the engineering diagram.
 
 ### Neutral
 - **Marine Ink** (`marine-ink`): Primary text, strong controls, and the light-surface foreground.
 - **Night Ink** (`night-ink`): The dark work section and its card surfaces.
-- **Glacier Background** (`glacier-background`): The cool, pale base for the page.
+- **Glacier Background** (`glacier-background`): The cool, pale hero and education surface.
 - **Clean Surface** (`clean-surface`): Header, form, and content surfaces.
-- **Soft Panel** (`soft-panel`) and **Contact Surface** (`contact-surface`): Tonal separation between content sections.
+- **Soft Panel** (`soft-panel`) and **Soft Surface** (`soft-surface`): Separate profile and skills regions.
+- **Contact Surface** (`contact-surface`): A sea-glass tint that groups direct contact details and the email handoff.
 - **Fine Border** (`fine-border`): Dividers, outlines, and input rules.
+- **Control Line** (`control-line`): The stronger rule around icons and the email fields, kept distinct from subtle section dividers.
 - **Muted Copy** (`muted-copy`): Secondary explanatory text; use a stronger color when readability is reduced.
+- **Work Copy** (`work-copy`): Secondary text on the dark work surface.
 
 **The Signal Rule.** Use cyan as a deliberate signal for action or system detail, not as a blanket fill.
 
@@ -133,46 +152,43 @@ The palette pairs cool, low-chroma surfaces with marine ink and a focused cyan s
 **Character:** Manrope keeps the large English headlines clean and direct; IBM Plex Sans Arabic carries the same weight and clarity in Arabic. DM Mono is reserved for small technical labels and navigation metadata.
 
 ### Hierarchy
-- **Display** (600, responsive 52–104px, 0.98 line-height): The hero name; reduce to a responsive 54–82px range on small screens.
-- **Headline** (500–600, responsive 38–68px, 1.1 line-height): Section titles and major statements.
-- **Title** (600, responsive 26–36px, 1.2 line-height): Work-card titles and compact content headings.
-- **Body** (400, 12–14px, 1.8–1.95 line-height): Short descriptions, explanations, and career details.
-- **Label** (400, 9px, 0.14em tracking, uppercase where appropriate): Coordinates, section numbers, dates, and metadata.
+- **Display** (600, responsive 52–96px, 1.0 line-height): The hero name; reduce responsively on small screens.
+- **Headline** (600, responsive 36–62px, 1.12 line-height): Section titles and major statements.
+- **Lead / title** (500 at 24–32px; 600 at 20px): Primary statements and compact content headings.
+- **Body** (400, 16px, 1.75 line-height): Descriptions, explanations, and career details.
+- **Small / metadata** (400–600, 12–14px): Dates, labels, navigation, and supporting details; greetings use 18px.
 
 **The Two-Script Rule.** Keep Arabic display lettering free of Latin tracking values; switch typeface and direction with the language.
+Use balanced wrapping for headings and pretty wrapping for paragraphs. Keep prose within a readable 45–75 character measure.
 
 ## Layout
 
 The desktop hero uses a two-column composition: copy on one side and a geometric signal diagram on the other. Content sections share generous side insets and a consistent rail-and-divider pattern. Vertical section spacing is responsive rather than fixed.
 
-The work area uses three cards on wide screens, two at the medium breakpoint, and one on narrow screens. At small widths the hero becomes a vertical stack, the navigation becomes a collapsible menu, and content grids move to one column. Use logical inset properties and preserve correct reading order in both RTL and LTR.
+The work area uses two ruled entries rather than cards. At small widths the hero becomes a vertical stack, the navigation becomes a collapsible menu, and content grids move to one column. Use logical inset properties and preserve correct reading order in both RTL and LTR.
 
 ## Elevation & Depth
 
-The system is flat and line-led. Depth comes primarily from alternating light and dark section surfaces, fine borders, and controlled background contrast. The sticky header uses a translucent surface and blur; a few hover states shift slightly. Shadows remain supporting details rather than the main source of hierarchy.
+The system is flat and line-led. Depth comes primarily from alternating light and dark section surfaces, fine borders, and controlled background contrast. The sticky header uses a clean surface and bottom rule; hover and pressed states provide restrained feedback. Shadows remain supporting details rather than the main source of hierarchy.
 
 ## Shapes
 
-Most surfaces use crisp rectangular edges. Controls use small radii, while the monogram mark is the main rounded exception. Work cards rely on a fine outline and tonal contrast rather than a rounded floating-card treatment.
+Most surfaces use crisp rectangular edges. Controls use small radii, while the monogram mark is the main rounded exception. Work entries use dividers and tonal contrast rather than floating cards.
 
 ## Components
 
 ### Buttons
 - **Shape:** Compact, nearly square corners (3px radius).
-- **Primary:** Marine-ink fill with clean-surface text and a clear label.
-- **Hover / Focus:** Cyan hover with a small upward shift; a visible 2px focus outline sits 4px outside the control.
+- **Primary:** Deep-teal fill with clean-surface text and a clear label.
+- **Hover / Pressed / Focus:** Signal-cyan hover, a slight press response, and a visible 2px focus outline 4px outside the control.
 - **Language toggle:** Fine border, transparent or clean-surface background, and a visible language label.
-
-### Chips
-- **Style:** Role tags use a quiet text label inside a fine border.
-- **State:** Tags describe a role or category; do not make them look like clickable filters unless they become interactive.
 
 ### Cards / Containers
 - **Corner Style:** Square edges by default.
-- **Background:** Work cards sit within the night-ink section with a lighter engineering-diagram panel.
+- **Background:** The work list sits directly on the night-ink section.
 - **Shadow Strategy:** Primarily flat; use the small offset illustration shadow as decoration, not as a default card effect.
-- **Border:** Fine, low-contrast outlines separate cards from the dark work surface.
-- **Internal Padding:** Work-card details use compact, responsive padding.
+- **Border:** Fine dividers separate entries on the dark work surface.
+- **Internal Padding:** Work-entry spacing stays compact and responsive.
 
 ### Inputs / Fields
 - **Style:** Transparent fields with a bottom rule and no enclosing pill.
