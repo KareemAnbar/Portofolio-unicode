@@ -16,6 +16,12 @@
   --contact-line: #adbec1;
   --control-line: #6a858b;
   --status-surface: #c8e0e1;
+  --on-ink: #f8faf9;
+  --on-deep: #f8faf9;
+  --on-accent: #f8faf9;
+  --on-action: #f8faf9;
+  --action-bg: #075a65;
+  --action-hover: #087c8d;
   --type-label: .75rem;
   --type-small: .875rem;
   --type-body: 1rem;
@@ -28,8 +34,38 @@
   --leading-copy: 1.75;
   color: var(--ink);
   background: var(--surface);
+  color-scheme: light;
   font-family: 'Manrope', 'IBM Plex Sans Arabic', sans-serif;
   overflow-x: clip;
+}
+
+.futuristic-theme[data-theme="dark"] {
+  --ink: #eaf3f2;
+  --deep: #091b24;
+  --accent: #67c5cd;
+  --signal: #7bd5dc;
+  --bright: #b5e5e6;
+  --surface: #10212a;
+  --panel: #18313a;
+  --soft-panel: #1c302f;
+  --soft-surface: #172a2b;
+  --contact-surface: #1a393a;
+  --line: #334d54;
+  --muted: #b7cbcd;
+  --work-copy: #d2e0e1;
+  --work-rule: rgba(234, 243, 242, .2);
+  --contact-line: #49656a;
+  --control-line: #77999d;
+  --status-surface: #23403f;
+  --on-ink: #10212a;
+  --on-accent: #10212a;
+  --action-bg: #0d6872;
+  --action-hover: #0a7d88;
+  color-scheme: dark;
+}
+.futuristic-theme[data-theme="dark"] ::selection {
+  color: var(--deep);
+  background: var(--bright);
 }
 
 .futuristic-theme .portfolio {
@@ -105,9 +141,12 @@
 }
 .language-toggle:hover {
   background: var(--ink);
-  color: var(--surface);
+  color: var(--on-ink);
 }
-.language-toggle:active { background: var(--accent); }
+.language-toggle:active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
 .header-actions { display: flex; align-items: center; gap: 12px; }
 .language-glyph { font-size: var(--type-small); }
 .menu-toggle {
@@ -118,6 +157,21 @@
   cursor: pointer;
 }
 .menu-toggle:active { background: var(--soft-panel); }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--type-small);
+  white-space: nowrap;
+}
+.theme-toggle:hover { color: var(--signal); }
+.theme-toggle:active { color: var(--ink); }
 
 .hero {
   position: relative;
@@ -186,7 +240,7 @@
 }
 .hero-scroll:hover .scroll-icon {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
 }
 .hero-location {
   display: inline-flex;
@@ -279,10 +333,10 @@
 }
 
 .work {
-  color: var(--surface);
+  color: var(--on-deep);
   background: var(--deep);
 }
-.work .section-title { color: var(--surface); }
+.work .section-title { color: var(--on-deep); }
 .work-list { margin-top: 28px; }
 .work-item {
   display: grid;
@@ -300,7 +354,7 @@
 }
 .work-item h3 {
   margin: 0 0 8px;
-  color: var(--surface);
+  color: var(--on-deep);
   font-size: var(--type-work-title);
   font-weight: 600;
 }
@@ -390,7 +444,7 @@
 }
 .contact-direct a:hover .contact-icon {
   background: var(--accent);
-  color: var(--surface);
+  color: var(--on-accent);
 }
 .contact-direct a > span:nth-child(2) { font-size: var(--type-small); }
 .contact-direct small {
@@ -439,14 +493,14 @@
   padding: 12px 18px;
   border: 0;
   border-radius: 3px;
-  background: var(--accent);
-  color: var(--surface);
+  background: var(--action-bg);
+  color: var(--on-action);
   cursor: pointer;
   font-size: var(--type-small);
   font-weight: 600;
   transition: background-color .2s ease, transform .1s ease;
 }
-.submit-button:hover { background: var(--signal); }
+.submit-button:hover { background: var(--action-hover); }
 .submit-button:active {
   background: var(--deep);
   transform: translateY(1px);
@@ -476,7 +530,7 @@
   gap: 24px;
   padding: 16px clamp(24px, 10vw, 150px);
   background: var(--deep);
-  color: var(--surface);
+  color: var(--on-deep);
 }
 .footer-note { color: var(--work-copy); font-size: var(--type-small); }
 .back-top {
@@ -545,6 +599,12 @@ html[dir="rtl"] .submit-button svg { transform: scaleX(-1); }
   .nav-links.is-open { display: flex; }
   .nav-links a { border-bottom: 1px solid var(--line); padding: 14px 2px; }
   .nav-links a:last-child { border-bottom: 0; }
+  .nav-links .theme-toggle {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 14px 2px;
+    border-top: 1px solid var(--line);
+  }
   .header-actions { gap: 4px; }
 }
 

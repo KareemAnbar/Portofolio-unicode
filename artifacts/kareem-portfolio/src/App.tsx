@@ -4,7 +4,7 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { ArrowDown, ArrowUpRight, AtSign, Mail, MapPin, Menu, Phone, Send, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, AtSign, Mail, MapPin, Menu, Moon, Phone, Send, Sun, X } from 'lucide-react';
 import {
   Route,
   Switch,
@@ -15,6 +15,10 @@ import {
 const queryClient = new QueryClient();
 
 type Language = 'ar' | 'en';
+type Theme = 'light' | 'dark';
+type ThemePreference = Theme | 'system';
+
+const themeStorageKey = 'kareem-portfolio-theme';
 
 const content = {
   ar: {
@@ -69,6 +73,8 @@ const content = {
     sent: 'تم تجهيز الرسالة — أكمل الإرسال من تطبيق البريد.',
     footer: 'صُنع بتأنٍ في الكويت.',
     language: 'English',
+    darkMode: 'الوضع الداكن',
+    lightMode: 'الوضع الفاتح',
     required: 'يرجى تعبئة الحقول المطلوبة.',
     invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
   },
@@ -124,6 +130,8 @@ const content = {
     sent: 'Email prepared — finish sending it in your mail app.',
     footer: 'Made with care in Kuwait.',
     language: 'العربية',
+    darkMode: 'Dark mode',
+    lightMode: 'Light mode',
     required: 'Please complete the required fields.',
     invalidEmail: 'Please enter a valid email address.',
   },
@@ -148,15 +156,45 @@ function Home() {
   const [language, setLanguage] = useState<Language>('ar');
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState('');
+  const [themePreference, setThemePreference] = useState<ThemePreference>(() => {
+    try {
+      const saved = window.localStorage.getItem(themeStorageKey);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // Use the device preference when browser storage is unavailable.
+    }
+    return 'system';
+  });
+  const [systemTheme, setSystemTheme] = useState<Theme>(() => (
+    typeof window !== 'undefined'
+      && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light'
+  ));
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const t = content[language];
   const rtl = language === 'ar';
+  const theme = themePreference === 'system' ? systemTheme : themePreference;
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
     document.body.classList.toggle('arabic', rtl);
   }, [language, rtl]);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncSystemTheme = (event: MediaQueryListEvent) => {
+      setSystemTheme(event.matches ? 'dark' : 'light');
+    };
+    setSystemTheme(media.matches ? 'dark' : 'light');
+    media.addEventListener('change', syncSystemTheme);
+    return () => media.removeEventListener('change', syncSystemTheme);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -195,7 +233,7 @@ function Home() {
   );
 
   return (
-    <div className="futuristic-theme">
+      <div className="futuristic-theme" data-theme={theme}>
       <main className={rtl ? 'arabic portfolio' : 'portfolio'} dir={rtl ? 'rtl' : 'ltr'}>
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label={rtl ? 'كريم عنبر — الرئيسية' : 'Kareem Anbar home'}>
@@ -209,6 +247,24 @@ function Home() {
           {sectionLink('education', t.nav[3], true)}
           {sectionLink('skills', t.nav[4], true)}
           {sectionLink('contact', t.nav[5], true)}
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={theme === 'dark' ? t.lightMode : t.darkMode}
+            aria-pressed={theme === 'dark'}
+            onClick={() => {
+              const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
+              setThemePreference(nextTheme);
+              try {
+                window.localStorage.setItem(themeStorageKey, nextTheme);
+              } catch {
+                // The selected theme still applies for this session.
+              }
+            }}
+          >
+            {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+            <span>{theme === 'dark' ? t.lightMode : t.darkMode}</span>
+          </button>
         </nav>
         <div className="header-actions">
           <button className="language-toggle" onClick={() => { setLanguage(rtl ? 'en' : 'ar'); setMenuOpen(false); }} aria-label={rtl ? 'Switch to English' : 'التبديل إلى العربية'}>

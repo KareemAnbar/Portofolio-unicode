@@ -16,6 +16,14 @@ colors:
   muted-copy: "#3E5967"
   work-copy: "#D0DEDF"
   control-line: "#6A858B"
+  dark-ink: "#EAF3F2"
+  dark-deep: "#091B24"
+  dark-accent: "#67C5CD"
+  dark-signal: "#7BD5DC"
+  dark-surface: "#10212A"
+  dark-panel: "#18313A"
+  dark-contact: "#1A393A"
+  dark-muted: "#B7CBCD"
 typography:
   display:
     fontFamily: "Manrope, IBM Plex Sans Arabic, sans-serif"
@@ -143,6 +151,10 @@ The palette pairs cool, low-chroma surfaces with marine ink and a focused cyan s
 
 **The Signal Rule.** Use cyan as a deliberate signal for action or system detail, not as a blanket fill.
 
+### Dark theme
+
+Dark mode uses a composed marine palette rather than mechanically inverting the light theme. Content surfaces, the work panel, and contact area keep distinct roles; teal is reserved for actions and links, with light cyan for diagram and focus details.
+
 ## Typography
 
 **Display Font:** Manrope with IBM Plex Sans Arabic for Arabic text  
@@ -182,6 +194,7 @@ Most surfaces use crisp rectangular edges. Controls use small radii, while the m
 - **Primary:** Deep-teal fill with clean-surface text and a clear label.
 - **Hover / Pressed / Focus:** Signal-cyan hover, a slight press response, and a visible 2px focus outline 4px outside the control.
 - **Language toggle:** Fine border, transparent or clean-surface background, and a visible language label.
+- **Theme toggle:** A labeled light/dark control follows the system preference by default and remembers a manual selection.
 
 ### Cards / Containers
 - **Corner Style:** Square edges by default.

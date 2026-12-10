@@ -46,6 +46,24 @@
   --radius: 0.25rem;
 }
 
+.dark {
+  --background: 204 44% 11%;
+  --foreground: 170 25% 94%;
+  --border: 195 22% 30%;
+  --input: 195 22% 30%;
+  --ring: 188 55% 62%;
+  --card: 204 40% 14%;
+  --card-foreground: 170 25% 94%;
+  --primary: 188 75% 38%;
+  --primary-foreground: 170 25% 96%;
+  --secondary: 195 25% 20%;
+  --secondary-foreground: 170 25% 94%;
+  --muted: 195 25% 20%;
+  --muted-foreground: 195 17% 75%;
+  --accent: 188 75% 38%;
+  --accent-foreground: 170 25% 96%;
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
