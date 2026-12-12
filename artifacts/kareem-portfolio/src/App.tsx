@@ -4,7 +4,8 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
-import { ArrowDown, ArrowUpRight, AtSign, Mail, MapPin, Menu, Moon, Phone, Send, Sun, X } from 'lucide-react';
+import './souvenir-store.css';
+import { ArrowDown, ArrowUpRight, AtSign, Mail, MapPin, Menu, Moon, Phone, Send, Sun, X, ShoppingBag, Plus, Minus, Trash2 } from 'lucide-react';
 import {
   Route,
   Switch,
@@ -22,7 +23,7 @@ const themeStorageKey = 'kareem-portfolio-theme';
 
 const content = {
   ar: {
-    nav: ['نبذة', 'الخبرات', 'المشاريع', 'التعليم', 'المهارات', 'التواصل'],
+    nav: ['نبذة', 'الخبرات', 'المشاريع', 'المتجر', 'التعليم', 'المهارات', 'التواصل'],
     hello: 'أهلاً، أنا',
     name: 'كريم عنبر',
     statement: 'أبني جسوراً بين',
@@ -77,9 +78,27 @@ const content = {
     lightMode: 'الوضع الفاتح',
     required: 'يرجى تعبئة الحقول المطلوبة.',
     invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+    storeTitle: 'تذكارات من الكويت.',
+    storeIntro: 'قطع صغيرة تحمل إشارة إلى المكان — كتالوج تجريبي ضمن هذا الموقع.',
+    sampleLabel: 'كتالوج وأسعار تجريبية',
+    cartLabel: 'حقيبتك',
+    reviewCart: 'راجع الحقيبة',
+    add: 'أضف إلى الحقيبة',
+    subtotal: 'المجموع الفرعي',
+    emptyCart: 'لم تضف أي تذكارات بعد.',
+    remove: 'إزالة',
+    checkout: 'إتمام الشراء',
+    checkoutNote: 'الدفع غير متاح حالياً — لم يتم ربط Stripe.',
+    sampleNote: 'الأسعار والمخزون أمثلة توضيحية وليست عروضاً مؤكدة.',
+    products: [
+      { id: 'postcards', name: 'مجموعة بطاقات أبراج الكويت', price: 18 },
+      { id: 'sadu-magnet', name: 'مغناطيس بنقشة السدو', price: 29 },
+      { id: 'pearl-keychain', name: 'ميدالية غواص اللؤلؤ', price: 45 },
+      { id: 'dhow-keepsake', name: 'تذكار مركب شراعي خشبي', price: 68 },
+    ],
   },
   en: {
-    nav: ['About', 'Experience', 'Projects', 'Education', 'Skills', 'Contact'],
+    nav: ['About', 'Experience', 'Projects', 'Store', 'Education', 'Skills', 'Contact'],
     hello: 'Hello, I’m',
     name: 'Kareem Anbar',
     statement: 'Building bridges between',
@@ -134,8 +153,29 @@ const content = {
     lightMode: 'Light mode',
     required: 'Please complete the required fields.',
     invalidEmail: 'Please enter a valid email address.',
+    storeTitle: 'Keepsakes from Kuwait.',
+    storeIntro: 'Small pieces with a signal from the place — a sample catalog within this portfolio.',
+    sampleLabel: 'Sample catalog & prices',
+    cartLabel: 'Your bag',
+    reviewCart: 'Review bag',
+    add: 'Add to bag',
+    subtotal: 'Subtotal',
+    emptyCart: 'No keepsakes in your bag yet.',
+    remove: 'Remove',
+    checkout: 'Checkout',
+    checkoutNote: 'Checkout is unavailable — Stripe is not connected.',
+    sampleNote: 'Prices and inventory are illustrative examples, not confirmed offers.',
+    products: [
+      { id: 'postcards', name: 'Kuwait Towers postcard set', price: 18 },
+      { id: 'sadu-magnet', name: 'Sadu-pattern magnet', price: 29 },
+      { id: 'pearl-keychain', name: 'Pearl-diver keychain', price: 45 },
+      { id: 'dhow-keepsake', name: 'Wooden dhow keepsake', price: 68 },
+    ],
   },
 } as const;
+
+type CartLine = { id: string; quantity: number };
+const cartStorageKey = 'kareem-portfolio-souvenir-cart';
 
 function SignalMark() {
   return <svg viewBox="0 0 500 500" aria-hidden="true" className="hero-schematic">
@@ -156,6 +196,17 @@ function Home() {
   const [language, setLanguage] = useState<Language>('ar');
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState('');
+  const [cart, setCart] = useState<CartLine[]>(() => {
+    try {
+      const saved = window.localStorage.getItem(cartStorageKey);
+      const parsed = saved ? JSON.parse(saved) as CartLine[] : [];
+      return Array.isArray(parsed)
+        ? parsed.filter((line) => typeof line.id === 'string' && Number.isInteger(line.quantity) && line.quantity > 0)
+        : [];
+    } catch {
+      return [];
+    }
+  });
   const [themePreference, setThemePreference] = useState<ThemePreference>(() => {
     try {
       const saved = window.localStorage.getItem(themeStorageKey);
@@ -175,6 +226,19 @@ function Home() {
   const t = content[language];
   const rtl = language === 'ar';
   const theme = themePreference === 'system' ? systemTheme : themePreference;
+  const cartCount = cart.reduce((sum, line) => sum + line.quantity, 0);
+  const cartSubtotal = cart.reduce((sum, line) => {
+    const product = t.products.find((item) => item.id === line.id);
+    return sum + (product ? product.price * line.quantity : 0);
+  }, 0);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+    } catch {
+      // Cart remains usable for this session if local storage is unavailable.
+    }
+  }, [cart]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -229,8 +293,25 @@ function Home() {
   };
 
   const sectionLink = (id: string, label: string, close = false) => (
-    <a href={`#${id}`} onClick={() => close && setMenuOpen(false)}>{label}</a>
+    <a href={`#${id}`} onClick={() => close && setMenuOpen(false)} data-testid={id === 'souvenirs' ? 'link-store' : undefined}>{label}</a>
   );
+
+  const addToCart = (id: string) => {
+    setCart((current) => {
+      const existing = current.find((line) => line.id === id);
+      return existing
+        ? current.map((line) => line.id === id ? { ...line, quantity: line.quantity + 1 } : line)
+        : [...current, { id, quantity: 1 }];
+    });
+  };
+
+  const changeQuantity = (id: string, delta: number) => {
+    setCart((current) => current
+      .map((line) => line.id === id ? { ...line, quantity: line.quantity + delta } : line)
+      .filter((line) => line.quantity > 0));
+  };
+
+  const removeFromCart = (id: string) => setCart((current) => current.filter((line) => line.id !== id));
 
   return (
       <div className="futuristic-theme" data-theme={theme}>
@@ -244,9 +325,10 @@ function Home() {
           {sectionLink('about', t.nav[0], true)}
           {sectionLink('experience', t.nav[1], true)}
           {sectionLink('work', t.nav[2], true)}
-          {sectionLink('education', t.nav[3], true)}
-          {sectionLink('skills', t.nav[4], true)}
-          {sectionLink('contact', t.nav[5], true)}
+          {sectionLink('souvenirs', t.nav[3], true)}
+          {sectionLink('education', t.nav[4], true)}
+          {sectionLink('skills', t.nav[5], true)}
+          {sectionLink('contact', t.nav[6], true)}
           <button
             className="theme-toggle"
             type="button"
@@ -329,6 +411,80 @@ function Home() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="souvenir-store section-pad" id="souvenirs">
+        <div className="store-heading">
+          <div>
+            <p className="store-eyebrow mono">{rtl ? 'إشارة من الكويت / ٠٤ عناصر' : 'A SIGNAL FROM KUWAIT / 04 OBJECTS'}</p>
+            <h2 className="section-title">{t.storeTitle}</h2>
+            <p className="store-intro">{t.storeIntro}</p>
+          </div>
+          <p className="sample-catalog-note" data-testid="text-sample-catalog">{t.sampleLabel}<br /><span>{t.sampleNote}</span></p>
+        </div>
+        <div className="store-cart-summary" aria-label={t.cartLabel}>
+          <div className="store-summary-mark"><ShoppingBag size={18} aria-hidden="true" /></div>
+          <div className="store-summary-copy">
+            <strong>{t.cartLabel}</strong>
+            <span data-testid="text-cart-count">{cartCount} {rtl ? 'عنصر' : cartCount === 1 ? 'item' : 'items'}</span>
+          </div>
+          <strong className="store-summary-total" data-testid="text-cart-subtotal">{cartSubtotal} AED</strong>
+          <a className="store-review-link" href="#souvenir-cart" data-testid="link-review-cart">{t.reviewCart}<ArrowDown size={15} aria-hidden="true" /></a>
+        </div>
+        <div className="store-product-list" aria-label={rtl ? 'المنتجات التذكارية' : 'Souvenir catalog'}>
+          {t.products.map((product, index) => {
+            const line = cart.find((item) => item.id === product.id);
+            return (
+              <article className="store-product" key={product.id} data-testid={`row-product-${product.id}`}>
+                <span className="store-product-index mono" aria-hidden="true">0{index + 1}</span>
+                <div className="store-product-copy">
+                  <h3 data-testid={`text-product-name-${product.id}`}>{product.name}</h3>
+                  <span className="store-price" data-testid={`text-product-price-${product.id}`}>{product.price} AED</span>
+                </div>
+                <button className="store-add-button" type="button" onClick={() => addToCart(product.id)} data-testid={`button-add-${product.id}`}>
+                  <Plus size={15} aria-hidden="true" /><span>{line ? `${t.add} · ${line.quantity}` : t.add}</span>
+                </button>
+              </article>
+            );
+          })}
+        </div>
+        <section className="store-cart" id="souvenir-cart" aria-labelledby="store-cart-title">
+          <div className="store-cart-heading">
+            <h3 id="store-cart-title">{t.cartLabel}</h3>
+            <span className="store-cart-count mono" data-testid="text-cart-count-detail">{cartCount.toString().padStart(2, '0')}</span>
+          </div>
+          {cart.length === 0 ? (
+            <p className="store-empty" data-testid="text-cart-empty">{t.emptyCart}</p>
+          ) : (
+            <ul className="store-cart-lines">
+              {cart.map((line) => {
+                const product = t.products.find((item) => item.id === line.id);
+                if (!product) return null;
+                return (
+                  <li className="store-cart-line" key={line.id} data-testid={`row-cart-${line.id}`}>
+                    <div className="store-cart-product">
+                      <strong>{product.name}</strong>
+                      <span data-testid={`text-line-total-${line.id}`}>{product.price * line.quantity} AED</span>
+                    </div>
+                    <div className="store-quantity" aria-label={`${product.name} ${rtl ? 'الكمية' : 'quantity'}`}>
+                      <button type="button" aria-label={rtl ? `تقليل كمية ${product.name}` : `Decrease ${product.name} quantity`} onClick={() => changeQuantity(line.id, -1)} data-testid={`button-decrease-${line.id}`}><Minus size={14} aria-hidden="true" /></button>
+                      <span data-testid={`text-quantity-${line.id}`}>{line.quantity}</span>
+                      <button type="button" aria-label={rtl ? `زيادة كمية ${product.name}` : `Increase ${product.name} quantity`} onClick={() => changeQuantity(line.id, 1)} data-testid={`button-increase-${line.id}`}><Plus size={14} aria-hidden="true" /></button>
+                    </div>
+                    <button className="store-remove" type="button" aria-label={`${t.remove} ${product.name}`} onClick={() => removeFromCart(line.id)} data-testid={`button-remove-${line.id}`}><Trash2 size={15} aria-hidden="true" /><span>{t.remove}</span></button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <div className="store-subtotal">
+            <span>{t.subtotal}</span><strong data-testid="text-cart-subtotal-detail">{cartSubtotal} AED</strong>
+          </div>
+          <div className="store-checkout-wrap">
+            <button className="store-checkout" type="button" disabled data-testid="button-checkout">{t.checkout}</button>
+            <p data-testid="text-checkout-unavailable">{t.checkoutNote}</p>
+          </div>
+        </section>
       </section>
 
       <section className="education section-pad" id="education">
