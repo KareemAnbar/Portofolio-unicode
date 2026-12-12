@@ -88,7 +88,11 @@ const content = {
     emptyCart: 'لم تضف أي تذكارات بعد.',
     remove: 'إزالة',
     checkout: 'إتمام الشراء',
-    checkoutNote: 'الدفع غير متاح حالياً — لم يتم ربط Stripe.',
+    checkoutNote: 'الدفع غير متاح حتى اعتماد المنتجات والأسعار وإعداد Stripe.',
+    checkoutCancelled: 'تم إلغاء الدفع. لم يتم تحصيل أي مبلغ.',
+    checkoutPaid: 'أكد Stripe نجاح الدفع.',
+    checkoutPending: 'لم يؤكد Stripe الدفع. لم يتم تحديث الطلب.',
+    checkoutError: 'تعذر بدء الدفع. حاول مرة أخرى لاحقاً.',
     sampleNote: 'الأسعار والمخزون أمثلة توضيحية وليست عروضاً مؤكدة.',
     products: [
       { id: 'postcards', name: 'مجموعة بطاقات أبراج الكويت', price: 18 },
@@ -163,7 +167,11 @@ const content = {
     emptyCart: 'No keepsakes in your bag yet.',
     remove: 'Remove',
     checkout: 'Checkout',
-    checkoutNote: 'Checkout is unavailable — Stripe is not connected.',
+    checkoutNote: 'Checkout stays off until products, prices, and Stripe settings are confirmed.',
+    checkoutCancelled: 'Checkout was cancelled. No payment was taken.',
+    checkoutPaid: 'Stripe confirmed the payment.',
+    checkoutPending: 'Stripe has not confirmed payment. The order was not updated.',
+    checkoutError: 'Checkout could not start. Please try again later.',
     sampleNote: 'Prices and inventory are illustrative examples, not confirmed offers.',
     products: [
       { id: 'postcards', name: 'Kuwait Towers postcard set', price: 18 },
@@ -196,6 +204,9 @@ function Home() {
   const [language, setLanguage] = useState<Language>('ar');
   const [menuOpen, setMenuOpen] = useState(false);
   const [notice, setNotice] = useState('');
+  const [checkoutAvailable, setCheckoutAvailable] = useState(false);
+  const [checkoutBusy, setCheckoutBusy] = useState(false);
+  const [checkoutNotice, setCheckoutNotice] = useState('');
   const [cart, setCart] = useState<CartLine[]>(() => {
     try {
       const saved = window.localStorage.getItem(cartStorageKey);
@@ -239,6 +250,56 @@ function Home() {
       // Cart remains usable for this session if local storage is unavailable.
     }
   }, [cart]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/store/checkout')
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Checkout status unavailable')))
+      .then((data: { enabled?: unknown }) => {
+        if (active) setCheckoutAvailable(data.enabled === true);
+      })
+      .catch(() => {
+        if (active) setCheckoutAvailable(false);
+      });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const checkoutResult = url.searchParams.get('checkout');
+    if (!checkoutResult) return;
+
+    const sessionId = url.searchParams.get('session_id');
+    url.searchParams.delete('checkout');
+    url.searchParams.delete('session_id');
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+
+    if (checkoutResult === 'cancelled') {
+      setCheckoutNotice(t.checkoutCancelled);
+      return;
+    }
+    if (checkoutResult !== 'success' || !sessionId) {
+      setCheckoutNotice(t.checkoutPending);
+      return;
+    }
+
+    let active = true;
+    fetch(`/api/store/checkout-sessions/${encodeURIComponent(sessionId)}`)
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Payment status unavailable')))
+      .then((data: { paymentStatus?: string }) => {
+        if (!active) return;
+        if (data.paymentStatus === 'paid' || data.paymentStatus === 'no_payment_required') {
+          setCart([]);
+          setCheckoutNotice(t.checkoutPaid);
+        } else {
+          setCheckoutNotice(t.checkoutPending);
+        }
+      })
+      .catch(() => {
+        if (active) setCheckoutNotice(t.checkoutPending);
+      });
+    return () => { active = false; };
+  }, [language, t.checkoutCancelled, t.checkoutPaid, t.checkoutPending]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -312,6 +373,28 @@ function Home() {
   };
 
   const removeFromCart = (id: string) => setCart((current) => current.filter((line) => line.id !== id));
+
+  const startCheckout = async () => {
+    if (!checkoutAvailable || cart.length === 0 || checkoutBusy) return;
+    setCheckoutBusy(true);
+    setCheckoutNotice('');
+    try {
+      const response = await fetch('/api/store/checkout-sessions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: cart.map(({ id, quantity }) => ({ productId: id, quantity })) }),
+      });
+      if (!response.ok) throw new Error('Checkout request failed');
+      const result = await response.json() as { url?: string };
+      if (!result.url || !result.url.startsWith('https://checkout.stripe.com/')) {
+        throw new Error('Invalid Stripe checkout URL');
+      }
+      window.location.assign(result.url);
+    } catch {
+      setCheckoutNotice(t.checkoutError);
+      setCheckoutBusy(false);
+    }
+  };
 
   return (
       <div className="futuristic-theme" data-theme={theme}>
@@ -481,8 +564,8 @@ function Home() {
             <span>{t.subtotal}</span><strong data-testid="text-cart-subtotal-detail">{cartSubtotal} AED</strong>
           </div>
           <div className="store-checkout-wrap">
-            <button className="store-checkout" type="button" disabled data-testid="button-checkout">{t.checkout}</button>
-            <p data-testid="text-checkout-unavailable">{t.checkoutNote}</p>
+            <button className="store-checkout" type="button" disabled={!checkoutAvailable || checkoutBusy || cart.length === 0} onClick={startCheckout} data-testid="button-checkout">{checkoutBusy ? '…' : t.checkout}</button>
+            <p data-testid="text-checkout-unavailable">{checkoutNotice || t.checkoutNote}</p>
           </div>
         </section>
       </section>

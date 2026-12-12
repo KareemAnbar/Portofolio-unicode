@@ -24,6 +24,61 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /store/checkout:
+    get:
+      operationId: getStoreCheckoutAvailability
+      tags: [store]
+      summary: Check whether souvenir checkout is configured
+      responses:
+        "200":
+          description: Checkout readiness
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreCheckoutAvailability"
+  /store/checkout-sessions:
+    post:
+      operationId: createStoreCheckoutSession
+      tags: [store]
+      summary: Create a Stripe Checkout Session for the souvenir cart
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StoreCheckoutInput"
+      responses:
+        "200":
+          description: Checkout session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreCheckoutSession"
+        "400":
+          description: Invalid cart
+        "503":
+          description: Checkout is not configured
+  /store/checkout-sessions/{sessionId}:
+    get:
+      operationId: getStoreCheckoutSession
+      tags: [store]
+      summary: Verify payment status for a Checkout Session
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Session payment status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StoreCheckoutStatus"
+        "404":
+          description: Session not found
 components:
   schemas:
     HealthStatus:
@@ -33,4 +88,45 @@ components:
           type: string
       required:
         - status
+    StoreCheckoutAvailability:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+      required: [enabled]
+    StoreCheckoutLine:
+      type: object
+      properties:
+        productId:
+          type: string
+          enum: [postcards, sadu-magnet, pearl-keychain, dhow-keepsake]
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 10
+      required: [productId, quantity]
+    StoreCheckoutInput:
+      type: object
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 4
+          items:
+            $ref: "#/components/schemas/StoreCheckoutLine"
+      required: [items]
+    StoreCheckoutSession:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+      required: [url]
+    StoreCheckoutStatus:
+      type: object
+      properties:
+        paymentStatus:
+          type: string
+          enum: [paid, unpaid, no_payment_required]
+      required: [paymentStatus]
 

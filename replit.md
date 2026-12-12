@@ -10,6 +10,8 @@ _Replace the heading above with the project's name, and this line with one sente
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Optional checkout env: `STRIPE_SECRET_KEY`, `STRIPE_PRICE_POSTCARDS`, `STRIPE_PRICE_SADU_MAGNET`, `STRIPE_PRICE_PEARL_KEYCHAIN`, `STRIPE_PRICE_DHOW_KEEPSAKE`, `STORE_RETURN_ORIGIN`, `SOUVENIR_CHECKOUT_ENABLED`
+- Keep checkout disabled until the illustrative catalog is confirmed and each Stripe price matches its displayed AED amount. Store the Stripe secret in Replit Secrets.
 
 ## Stack
 
